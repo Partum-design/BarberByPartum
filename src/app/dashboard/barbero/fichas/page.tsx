@@ -72,7 +72,8 @@ export default function FichasPage() {
   return (
     <PanelShell sesion={sesion} activo="Fichas" onLogout={store.logout}>
       <header className="anim-in mb-6">
-        <h1 className="text-2xl font-bold tracking-tight">Fichas</h1>
+        <p className="kicker">Clientes</p>
+        <h1 className="font-display text-2xl font-bold tracking-tight">Fichas</h1>
         <p className="mt-1 text-sm" style={{ color: "var(--ink-muted)" }}>
           Historial de servicio de tus clientes: cortes, estilos y preferencias por visita.
         </p>

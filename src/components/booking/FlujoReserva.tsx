@@ -134,7 +134,7 @@ export function FlujoReserva({ barberos, demo }: { barberos: Barbero[]; demo: bo
       <Stepper actual={paso} />
 
       {error && (
-        <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700 ring-1 ring-red-200 dark:bg-red-950/40 dark:text-red-300 dark:ring-red-900">
+        <p className="rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-700 ring-1 ring-brand-500/20">
           {error}
         </p>
       )}
@@ -361,7 +361,7 @@ export function FlujoReserva({ barberos, demo }: { barberos: Barbero[]; demo: bo
                 cita
               </p>
             )}
-            <p className="mx-auto mt-4 flex w-fit items-center gap-1.5 rounded-full bg-pastel-menta px-4 py-1.5 text-xs font-medium text-emerald-700">
+            <p className="badge mx-auto mt-4 badge-gold px-4 py-1.5 text-xs">
               <Gift className="h-3.5 w-3.5" />
               Lealtad: {lealtad.progreso} de {lealtad.requerido} citas asistidas — te faltan {lealtad.faltan} para tu recompensa
             </p>

@@ -50,7 +50,8 @@ export default function EquipoBarberoPage() {
     <PanelShell sesion={sesion} activo="Equipo de barberos" onLogout={store.logout}>
       <header className="anim-in mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Equipo de barberos</h1>
+          <p className="kicker">Equipo</p>
+          <h1 className="font-display text-2xl font-bold tracking-tight">Equipo de barberos</h1>
           <p className="mt-1 text-sm" style={{ color: "var(--ink-muted)" }}>
             Da de alta barberos y activa o desactiva su disponibilidad para agendar.
           </p>
@@ -172,7 +173,7 @@ export default function EquipoBarberoPage() {
               onClick={() => store.toggleActivoBarbero(m.id)}
               className={`w-full rounded-xl px-4 py-2 text-sm font-medium transition-colors ${
                 m.activo
-                  ? "border border-red-200 text-red-500 hover:bg-red-50 dark:border-red-900/40 dark:text-red-400 dark:hover:bg-red-950/40"
+                  ? "btn-danger-ghost"
                   : "bg-gradient-to-r from-brand-600 to-accent-500 text-white"
               }`}
             >

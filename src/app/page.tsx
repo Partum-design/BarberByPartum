@@ -35,7 +35,7 @@ export default function LandingPage() {
             </span>
             <span className="font-display leading-none whitespace-nowrap">
               <span className="block text-sm font-bold tracking-tight sm:text-base">Barber OS</span>
-              <span className="block text-[9px] uppercase tracking-[0.24em] text-ink-900/45">
+              <span className="block text-[9px] uppercase tracking-[0.24em] text-brand-100/55">
                 by Partum
               </span>
             </span>

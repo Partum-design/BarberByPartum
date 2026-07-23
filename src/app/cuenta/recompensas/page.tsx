@@ -36,7 +36,8 @@ export default function RecompensasPage() {
   return (
     <PanelShell sesion={sesion} activo="Recompensas" onLogout={store.logout}>
       <header className="anim-in mb-6">
-        <h1 className="text-2xl font-bold tracking-tight">Recompensas</h1>
+        <p className="kicker">Programa de lealtad</p>
+        <h1 className="font-display text-2xl font-bold tracking-tight">Recompensas</h1>
         <p className="mt-1 text-sm" style={{ color: "var(--ink-muted)" }}>
           Cada {lealtad.requerido} citas asistidas desbloqueas un descuento en tu siguiente
           visita.
@@ -99,7 +100,7 @@ export default function RecompensasPage() {
                   className="flex items-center gap-3 rounded-2xl p-3.5 shadow-sm ring-1 ring-slate-900/5 dark:ring-white/10"
                   style={{ background: "var(--card)" }}
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pastel-menta text-emerald-700">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pine-900/10 text-pine-800">
                     <CheckCircle2 className="h-4 w-4" />
                   </span>
                   <div className="min-w-0 flex-1">

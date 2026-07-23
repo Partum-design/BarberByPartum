@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { Banknote, CalendarCheck, CreditCard, Gift, TrendingUp, Users } from "lucide-react";
 import { PanelShell, KpiPastel } from "@/components/shell/PanelShell";
+import { PanelHero } from "@/components/panel/PanelHero";
 import { CalendarOverview } from "@/components/calendar/CalendarOverview";
 import { useDemoStore } from "@/lib/demo-store";
 
@@ -63,12 +64,11 @@ export default function DashboardAdminPage() {
 
   return (
     <PanelShell sesion={sesion} activo="Panel" onLogout={store.logout}>
-      <header className="anim-in mb-6">
-        <h1 className="font-display text-2xl font-bold tracking-tight">Barbería Partum</h1>
-        <p className="mt-1 text-sm" style={{ color: "var(--ink-muted)" }}>
-          Los números se actualizan en vivo con la actividad de clientes y barberos.
-        </p>
-      </header>
+      <PanelHero
+        kicker="Panel de administración"
+        title="Barbería Partum"
+        lead="Los números se actualizan en vivo con la actividad de clientes y barberos."
+      />
 
       {/* KPIs pastel estilo referencia */}
       <section className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -128,7 +128,7 @@ export default function DashboardAdminPage() {
                         </span>
                         <span className="font-medium">{m.nombre}</span>
                         {!m.activo && (
-                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500 dark:bg-white/5">
+                          <span className="badge badge-neutral px-2 py-0.5 text-[11px]">
                             Inactivo
                           </span>
                         )}
@@ -186,12 +186,12 @@ export default function DashboardAdminPage() {
               </div>
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-2" style={{ color: "var(--ink-muted)" }}>
-                  <Banknote className="h-4 w-4 text-orange-500" /> Efectivo en barbería
+                  <Banknote className="h-4 w-4 text-brand-500" /> Efectivo en barbería
                 </span>
                 <span className="font-medium tabular-nums">{stats.efectivoCitas} citas</span>
               </div>
               {stats.porCobrarCitas > 0 && (
-                <p className="mt-1 rounded-xl bg-orange-50 px-3 py-2 text-xs text-orange-800 dark:bg-orange-500/10 dark:text-orange-300">
+                <p className="mt-1 rounded-xl bg-brand-50 px-3 py-2 text-xs text-brand-700">
                   {stats.porCobrarCitas} {stats.porCobrarCitas === 1 ? "cita" : "citas"} por
                   cobrar en recepción ({mxn.format(stats.porCobrarMonto)})
                 </p>

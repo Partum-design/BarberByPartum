@@ -113,7 +113,7 @@ export function PricingSection() {
                     plan.destacado
                       ? {
                           background:
-                            "linear-gradient(160deg, #583B21 0%, #780C19 60%, #9B1525 100%)",
+                            "linear-gradient(160deg, #10162E 0%, #5C2015 60%, #8F3320 100%)",
                         }
                       : undefined
                   }
@@ -121,7 +121,7 @@ export function PricingSection() {
                   {plan.destacado && (
                     <div
                       className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-40 blur-3xl"
-                      style={{ background: "radial-gradient(circle, #EEC980, transparent 65%)" }}
+                      style={{ background: "radial-gradient(circle, #CBA135, transparent 65%)" }}
                       aria-hidden
                     />
                   )}
