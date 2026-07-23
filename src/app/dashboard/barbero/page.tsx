@@ -6,6 +6,7 @@ import { format, isToday } from "date-fns";
 import { es } from "date-fns/locale";
 import { Banknote, CalendarDays, CheckCircle2, CreditCard, Home, MapPin, Users } from "lucide-react";
 import { PanelShell, KpiPastel } from "@/components/shell/PanelShell";
+import { PanelHero } from "@/components/panel/PanelHero";
 import { CalendarOverview } from "@/components/calendar/CalendarOverview";
 import { useDemoStore } from "@/lib/demo-store";
 
@@ -49,31 +50,28 @@ export default function DashboardBarberoPage() {
 
   return (
     <PanelShell sesion={sesion} activo="Mi agenda" onLogout={store.logout}>
-      <header className="anim-in mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="kicker">Espacio de trabajo</p>
-          <h1 className="font-display text-2xl font-bold tracking-tight">Mi agenda</h1>
-          <p className="mt-1 text-sm capitalize" style={{ color: "var(--ink-muted)" }}>
-            {format(new Date(), "EEEE d 'de' MMMM, yyyy", { locale: es })}
-          </p>
-        </div>
-        <div className="flex rounded-full p-1 shadow-sm ring-1 ring-slate-900/5 dark:ring-white/10" style={{ background: "var(--card)" }}>
-          {(["hoy", "semana"] as const).map((v) => (
-            <button
-              key={v}
-              onClick={() => setVista(v)}
-              className={`rounded-full px-4 py-1.5 text-sm font-medium capitalize transition-all ${
-                vista === v
-                  ? "bg-gradient-to-r from-brand-600 to-accent-500 text-white shadow-sm"
-                  : ""
-              }`}
-              style={vista === v ? undefined : { color: "var(--ink-muted)" }}
-            >
-              {v === "hoy" ? "Hoy" : "Próximas"}
-            </button>
-          ))}
-        </div>
-      </header>
+      <PanelHero
+        kicker="Espacio de trabajo"
+        title="Mi agenda"
+        lead={<span className="capitalize">{format(new Date(), "EEEE d 'de' MMMM, yyyy", { locale: es })}</span>}
+        actions={
+          <div className="flex rounded-full bg-white p-1 shadow-sm">
+            {(["hoy", "semana"] as const).map((v) => (
+              <button
+                key={v}
+                onClick={() => setVista(v)}
+                className={`rounded-full px-4 py-1.5 text-sm font-medium capitalize transition-all ${
+                  vista === v
+                    ? "bg-gradient-to-r from-brand-600 to-accent-500 text-white shadow-sm"
+                    : "text-ink-900/60"
+                }`}
+              >
+                {v === "hoy" ? "Hoy" : "Próximas"}
+              </button>
+            ))}
+          </div>
+        }
+      />
 
       {/* KPIs pastel estilo referencia */}
       <section className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

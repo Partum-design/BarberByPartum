@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { Banknote, CalendarCheck, CreditCard, Gift, TrendingUp, Users } from "lucide-react";
 import { PanelShell, KpiPastel } from "@/components/shell/PanelShell";
+import { PanelHero } from "@/components/panel/PanelHero";
 import { CalendarOverview } from "@/components/calendar/CalendarOverview";
 import { useDemoStore } from "@/lib/demo-store";
 
@@ -63,13 +64,11 @@ export default function DashboardAdminPage() {
 
   return (
     <PanelShell sesion={sesion} activo="Panel" onLogout={store.logout}>
-      <header className="anim-in mb-6">
-        <p className="kicker">Panel de administración</p>
-        <h1 className="font-display text-2xl font-bold tracking-tight">Barbería Partum</h1>
-        <p className="mt-1 text-sm" style={{ color: "var(--ink-muted)" }}>
-          Los números se actualizan en vivo con la actividad de clientes y barberos.
-        </p>
-      </header>
+      <PanelHero
+        kicker="Panel de administración"
+        title="Barbería Partum"
+        lead="Los números se actualizan en vivo con la actividad de clientes y barberos."
+      />
 
       {/* KPIs pastel estilo referencia */}
       <section className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

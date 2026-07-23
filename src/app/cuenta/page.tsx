@@ -6,6 +6,7 @@ import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { Banknote, CalendarPlus, CreditCard, Gift, Home, MapPin, Sparkles } from "lucide-react";
 import { PanelShell, KpiPastel } from "@/components/shell/PanelShell";
+import { PanelHero } from "@/components/panel/PanelHero";
 import { CalendarOverview } from "@/components/calendar/CalendarOverview";
 import { calcularLealtad, useDemoStore } from "@/lib/demo-store";
 
@@ -37,23 +38,19 @@ export default function CuentaPage() {
 
   return (
     <PanelShell sesion={sesion} activo="Mi cuenta" onLogout={store.logout}>
-      <header className="anim-in mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="kicker">Mi cuenta</p>
-          <h1 className="font-display text-2xl font-bold tracking-tight">
-            Hola, {sesion.nombre.split(" ")[0]}
-          </h1>
-          <p className="mt-1 text-sm capitalize" style={{ color: "var(--ink-muted)" }}>
-            {format(new Date(), "EEEE d 'de' MMMM, yyyy", { locale: es })}
-          </p>
-        </div>
-        <Link
-          href="/reservar"
-          className="card-hover flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-600 to-accent-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md"
-        >
-          <CalendarPlus className="h-4 w-4" /> Agendar nueva cita
-        </Link>
-      </header>
+      <PanelHero
+        kicker="Mi cuenta"
+        title={`Hola, ${sesion.nombre.split(" ")[0]}`}
+        lead={<span className="capitalize">{format(new Date(), "EEEE d 'de' MMMM, yyyy", { locale: es })}</span>}
+        actions={
+          <Link
+            href="/reservar"
+            className="card-hover flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-400 to-accent-500 px-5 py-2.5 text-sm font-semibold text-brand-900 shadow-md"
+          >
+            <CalendarPlus className="h-4 w-4" /> Agendar nueva cita
+          </Link>
+        }
+      />
 
       {/* KPIs pastel */}
       <section className="mb-6 grid gap-4 sm:grid-cols-3">
