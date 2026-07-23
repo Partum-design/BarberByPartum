@@ -5,8 +5,9 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Float } from "@react-three/drei";
 import * as THREE from "three";
 
-// Textura generada en canvas: franjas diagonales oro/oxblood/marfil —
-// el giro sobre el eje vertical crea la ilusión clásica del poste de barbería.
+// Textura generada en canvas: franjas diagonales rojo/blanco/azul, el trío
+// clásico del poste de barbería — el giro sobre el eje vertical crea la
+// ilusión de que las franjas suben, el efecto que hace reconocible a una barbería.
 function useStripeTexture() {
   return useMemo(() => {
     const size = 256;
@@ -19,8 +20,8 @@ function useStripeTexture() {
     ctx.fillStyle = "#f6f0e4";
     ctx.fillRect(0, 0, size, size);
 
-    const bandas = ["#8f3320", "#f6f0e4", "#cba135", "#f6f0e4"];
-    const ancho = size / 3;
+    const bandas = ["#8f3320", "#f6f0e4", "#1f3a6b", "#f6f0e4"];
+    const ancho = size / 4;
     ctx.save();
     ctx.translate(size / 2, size / 2);
     ctx.rotate(Math.PI / 4);
@@ -65,7 +66,7 @@ function Pole() {
       </mesh>
       <mesh position={[0, -1.38, 0]}>
         <cylinderGeometry args={[0.46, 0.6, 0.28, 32]} />
-        <meshStandardMaterial color="#152a1d" roughness={0.35} metalness={0.5} />
+        <meshStandardMaterial color="#4a2e1d" roughness={0.75} metalness={0.1} />
       </mesh>
     </group>
   );
@@ -93,9 +94,10 @@ export function BarberPole() {
         camera={{ position: [0, 0, 5], fov: 36 }}
         gl={{ alpha: true, antialias: true, powerPreference: "default", failIfMajorPerformanceCaveat: false }}
       >
-        <ambientLight intensity={0.6} />
-        <pointLight color="#cba135" position={[2.2, 2, 3]} intensity={1.6} />
-        <pointLight color="#8f3320" position={[-2, -1.4, 2]} intensity={1.1} />
+        <ambientLight intensity={0.7} />
+        <pointLight color="#cba135" position={[2.2, 2, 3]} intensity={1.4} />
+        <pointLight color="#8f3320" position={[-2, -1.4, 2]} intensity={0.9} />
+        <pointLight color="#5b7fc4" position={[0, 0.5, -2.5]} intensity={0.8} />
         <Float speed={1.15} rotationIntensity={0.12} floatIntensity={0.55}>
           <Pole />
         </Float>
