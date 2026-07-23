@@ -34,7 +34,8 @@ export default function ConfiguracionAdminPage() {
   return (
     <PanelShell sesion={sesion} activo="Configuración" onLogout={store.logout}>
       <header className="anim-in mb-6">
-        <h1 className="text-2xl font-bold tracking-tight">Configuración</h1>
+        <p className="kicker">Ajustes</p>
+        <h1 className="font-display text-2xl font-bold tracking-tight">Configuración</h1>
         <p className="mt-1 text-sm" style={{ color: "var(--ink-muted)" }}>
           Datos de la barbería y reglas del programa de lealtad.
         </p>

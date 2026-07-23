@@ -51,6 +51,7 @@ export default function DashboardBarberoPage() {
     <PanelShell sesion={sesion} activo="Mi agenda" onLogout={store.logout}>
       <header className="anim-in mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
+          <p className="kicker">Espacio de trabajo</p>
           <h1 className="font-display text-2xl font-bold tracking-tight">Mi agenda</h1>
           <p className="mt-1 text-sm capitalize" style={{ color: "var(--ink-muted)" }}>
             {format(new Date(), "EEEE d 'de' MMMM, yyyy", { locale: es })}
@@ -134,13 +135,7 @@ export default function DashboardBarberoPage() {
                 )}
                 <span aria-hidden>·</span> {mxn.format(cita.precio)}
               </p>
-              <span
-                className={`mt-1.5 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium ${
-                  cita.estado_pago === "pagado"
-                    ? "bg-pastel-menta text-emerald-700"
-                    : "bg-pastel-durazno text-orange-800"
-                }`}
-              >
+              <span className={`badge mt-1.5 ${cita.estado_pago === "pagado" ? "badge-gold" : "badge-warm"}`}>
                 {cita.estado_pago === "pagado" ? (
                   <><CreditCard className="h-3 w-3" /> Pagado</>
                 ) : (
@@ -152,7 +147,7 @@ export default function DashboardBarberoPage() {
               {cita.estado_pago === "pendiente" && (
                 <button
                   onClick={() => store.cobrarEfectivo(cita.id)}
-                  className="card-hover rounded-full bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-2 text-sm font-medium text-white shadow-sm"
+                  className="card-hover rounded-full bg-gradient-to-r from-accent-400 to-accent-500 px-4 py-2 text-sm font-semibold text-brand-900 shadow-sm"
                 >
                   Cobrar efectivo
                 </button>
@@ -177,7 +172,7 @@ export default function DashboardBarberoPage() {
                   Marcar asistida
                 </button>
               ) : (
-                <span className="anim-pop flex items-center gap-1.5 rounded-full bg-pastel-menta px-3 py-1.5 text-xs font-medium text-emerald-700">
+                <span className="badge anim-pop badge-gold px-3 py-1.5 text-xs">
                   <CheckCircle2 className="h-3.5 w-3.5" /> Asistida
                 </span>
               )}

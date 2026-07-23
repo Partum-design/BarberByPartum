@@ -64,6 +64,7 @@ export default function DashboardAdminPage() {
   return (
     <PanelShell sesion={sesion} activo="Panel" onLogout={store.logout}>
       <header className="anim-in mb-6">
+        <p className="kicker">Panel de administración</p>
         <h1 className="font-display text-2xl font-bold tracking-tight">Barbería Partum</h1>
         <p className="mt-1 text-sm" style={{ color: "var(--ink-muted)" }}>
           Los números se actualizan en vivo con la actividad de clientes y barberos.
@@ -128,7 +129,7 @@ export default function DashboardAdminPage() {
                         </span>
                         <span className="font-medium">{m.nombre}</span>
                         {!m.activo && (
-                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500 dark:bg-white/5">
+                          <span className="badge badge-neutral px-2 py-0.5 text-[11px]">
                             Inactivo
                           </span>
                         )}
@@ -186,12 +187,12 @@ export default function DashboardAdminPage() {
               </div>
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-2" style={{ color: "var(--ink-muted)" }}>
-                  <Banknote className="h-4 w-4 text-orange-500" /> Efectivo en barbería
+                  <Banknote className="h-4 w-4 text-brand-500" /> Efectivo en barbería
                 </span>
                 <span className="font-medium tabular-nums">{stats.efectivoCitas} citas</span>
               </div>
               {stats.porCobrarCitas > 0 && (
-                <p className="mt-1 rounded-xl bg-orange-50 px-3 py-2 text-xs text-orange-800 dark:bg-orange-500/10 dark:text-orange-300">
+                <p className="mt-1 rounded-xl bg-brand-50 px-3 py-2 text-xs text-brand-700">
                   {stats.porCobrarCitas} {stats.porCobrarCitas === 1 ? "cita" : "citas"} por
                   cobrar en recepción ({mxn.format(stats.porCobrarMonto)})
                 </p>

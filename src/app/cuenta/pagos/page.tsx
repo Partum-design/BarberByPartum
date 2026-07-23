@@ -36,7 +36,8 @@ export default function PagosPage() {
   return (
     <PanelShell sesion={sesion} activo="Pagos" onLogout={store.logout}>
       <header className="anim-in mb-6">
-        <h1 className="text-2xl font-bold tracking-tight">Pagos</h1>
+        <p className="kicker">Métodos y cobros</p>
+        <h1 className="font-display text-2xl font-bold tracking-tight">Pagos</h1>
         <p className="mt-1 text-sm" style={{ color: "var(--ink-muted)" }}>
           Tu método de pago guardado y el historial de cobros de tus citas.
         </p>
@@ -102,7 +103,7 @@ export default function PagosPage() {
                 <p className="font-num font-semibold">{mxn.format(c.precio)}</p>
                 <span
                   className={`text-[11px] font-medium ${
-                    c.estado_pago === "pagado" ? "text-emerald-600" : "text-orange-600"
+                    c.estado_pago === "pagado" ? "text-pine-800" : "text-brand-600"
                   }`}
                 >
                   {c.estado_pago === "pagado" ? "Pagado" : "Pendiente"}

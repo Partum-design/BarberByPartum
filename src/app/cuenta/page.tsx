@@ -39,6 +39,7 @@ export default function CuentaPage() {
     <PanelShell sesion={sesion} activo="Mi cuenta" onLogout={store.logout}>
       <header className="anim-in mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
+          <p className="kicker">Mi cuenta</p>
           <h1 className="font-display text-2xl font-bold tracking-tight">
             Hola, {sesion.nombre.split(" ")[0]}
           </h1>
@@ -124,13 +125,7 @@ export default function CuentaPage() {
                   )}
                   <span aria-hidden>·</span> {mxn.format(c.precio)}
                 </p>
-                <span
-                  className={`mt-1.5 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium ${
-                    c.estado_pago === "pagado"
-                      ? "bg-pastel-menta text-emerald-700"
-                      : "bg-pastel-durazno text-orange-800"
-                  }`}
-                >
+                <span className={`badge mt-1.5 ${c.estado_pago === "pagado" ? "badge-gold" : "badge-warm"}`}>
                   {c.estado_pago === "pagado" ? (
                     <><CreditCard className="h-3 w-3" /> Pagado</>
                   ) : (
@@ -150,7 +145,7 @@ export default function CuentaPage() {
               )}
               <button
                 onClick={() => store.cancelarCita(c.id)}
-                className="rounded-full px-3 py-2 text-sm font-medium text-red-500 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
+                className="btn-danger-ghost rounded-full px-3 py-2 text-sm font-medium"
               >
                 Cancelar
               </button>
@@ -174,12 +169,12 @@ export default function CuentaPage() {
                 <p className="text-xs" style={{ color: "var(--ink-muted)" }}>{c.especialidad}</p>
               </div>
               <span
-                className={`rounded-full px-3 py-1 text-xs font-medium ${
+                className={`badge ${
                   c.estado === "asistida"
-                    ? "bg-pastel-menta text-emerald-700"
+                    ? "badge-gold"
                     : c.estado === "cancelada"
-                      ? "bg-red-50 text-red-500 dark:bg-red-950/40 dark:text-red-300"
-                      : "bg-slate-100 text-slate-500 dark:bg-white/5"
+                      ? "badge-danger"
+                      : "badge-neutral"
                 }`}
               >
                 {c.estado}
