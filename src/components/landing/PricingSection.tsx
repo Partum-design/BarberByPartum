@@ -113,7 +113,8 @@ export function PricingSection() {
                     plan.destacado
                       ? {
                           background:
-                            "linear-gradient(160deg, #10162E 0%, #5C2015 60%, #8F3320 100%)",
+                            "linear-gradient(160deg, #1a160f 0%, #2a2114 55%, #4a3a1c 100%)",
+                          border: "1px solid rgba(230, 197, 118, 0.35)",
                         }
                       : undefined
                   }
@@ -155,8 +156,8 @@ export function PricingSection() {
                     href="/login"
                     className={`card-hover relative mt-7 rounded-full px-5 py-3 text-center text-sm font-semibold shadow-sm transition-colors ${
                       plan.destacado
-                        ? "bg-white text-brand-700"
-                        : "bg-ink-900 text-white hover:bg-brand-700"
+                        ? "btn-gold"
+                        : "border border-white/15 text-white hover:bg-white/10"
                     }`}
                   >
                     Probar la demo

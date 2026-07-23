@@ -62,8 +62,8 @@ export default function DashboardBarberoPage() {
                 onClick={() => setVista(v)}
                 className={`rounded-full px-4 py-1.5 text-sm font-medium capitalize transition-all ${
                   vista === v
-                    ? "bg-gradient-to-r from-brand-600 to-accent-500 text-white shadow-sm"
-                    : "text-ink-900/60"
+                    ? "bg-gradient-to-r from-brand-600 to-accent-500 text-brand-900 shadow-sm"
+                    : "text-white/55"
                 }`}
               >
                 {v === "hoy" ? "Hoy" : "Próximas"}

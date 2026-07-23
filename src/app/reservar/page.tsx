@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { CalendarCheck, Clock3, ShieldCheck } from "lucide-react";
+import { CalendarCheck, Clock3, Scissors, ShieldCheck } from "lucide-react";
 import { FlujoReserva } from "@/components/booking/FlujoReserva";
 import { useDemoStore } from "@/lib/demo-store";
 
@@ -17,15 +17,15 @@ export default function ReservarPage() {
       <header className="booking-hero anim-in">
         <nav className="booking-nav">
           <Link href="/" className="login-brand">
-            <span className="login-brand-mark">B</span>
-            <span>Barber <strong>OS</strong></span>
+            <span className="login-brand-mark"><Scissors className="h-4 w-4" /></span>
+            <span>Hair<strong>cut</strong></span>
           </Link>
           <Link href="/" className="booking-back">Volver al inicio</Link>
         </nav>
         <div className="booking-hero-copy">
           <p className="login-kicker text-mint-raw">Reserva protegida</p>
           <h1>Tu cita, lista en pocos minutos.</h1>
-          <p>Elige barbero y horario. Barber OS mantiene el espacio disponible mientras confirmas.</p>
+          <p>Elige barbero y horario. HAIRCUT mantiene el espacio disponible mientras confirmas.</p>
         </div>
         <div className="booking-trust">
           <span><Clock3 className="h-4 w-4" /> Bloqueo de 10 minutos</span>

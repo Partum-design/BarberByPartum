@@ -33,19 +33,23 @@ export default function LandingPage() {
             <span className="landing-logo-mark">
               <Scissors className="h-4 w-4" />
             </span>
-            <span className="font-display leading-none whitespace-nowrap">
-              <span className="block text-sm font-bold tracking-tight sm:text-base">Barber OS</span>
-              <span className="block text-[9px] uppercase tracking-[0.24em] text-brand-100/55">
-                by Partum
+            <span className="leading-none whitespace-nowrap">
+              <span className="block text-sm font-semibold tracking-[0.3em] sm:text-base" style={{ fontFamily: "var(--font-serif)" }}>
+                HAIRCUT
+              </span>
+              <span className="block text-[9px] uppercase tracking-[0.34em] text-brand-100/55">
+                Barbershop
               </span>
             </span>
           </Link>
           <div className="anim-in anim-d1 landing-nav-links">
-            <Link href="#experiencia" className="hidden sm:inline-flex">Producto</Link>
+            <Link href="/" className="hidden sm:inline-flex">Inicio</Link>
+            <Link href="#experiencia" className="hidden sm:inline-flex">Servicios</Link>
+            <Link href="#testimonios" className="hidden md:inline-flex">Barberos</Link>
             <Link href="#precios" className="hidden sm:inline-flex">Precios</Link>
-            <Link href="/login" className="hidden sm:inline-flex">Iniciar sesión</Link>
-            <Link href="/reservar" className="landing-nav-cta">
-              Agendar cita <ArrowRight className="h-3.5 w-3.5" />
+            <Link href="#contacto" className="hidden md:inline-flex">Contacto</Link>
+            <Link href="/login" className="landing-nav-cta">
+              Iniciar sesión <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </nav>
@@ -53,22 +57,22 @@ export default function LandingPage() {
         <div className="landing-hero-grid">
           <div className="landing-hero-copy">
             <p className="anim-in anim-d1 landing-eyebrow">
-              <span /> Operación barbería conectada
+              <span /> Barbería · Estilo · Precisión
             </p>
             <h1 className="anim-in anim-d2">
-              Tu barbería,
+              Tu estilo,
               <br />
-              <span>en un solo pulso.</span>
+              <span>nuestra pasión.</span>
             </h1>
             <p className="anim-in anim-d3 landing-hero-lead">
-              Agenda, cobros, domicilio y clientes dejan de vivir separados. Barber OS pone el estado correcto frente a cada persona, justo cuando lo necesita.
+              Reserva tu cita en segundos y vive la mejor experiencia con los barberos más completos de la ciudad.
             </p>
             <div className="anim-in anim-d4 landing-hero-actions">
-              <Link href="/login" className="landing-primary-action">
-                Explorar la demo <ArrowRight className="h-4 w-4" />
+              <Link href="/reservar" className="landing-primary-action">
+                Reservar ahora <ArrowRight className="h-4 w-4" />
               </Link>
               <Link href="#experiencia" className="landing-secondary-action">
-                Ver cómo funciona
+                Conoce nuestros servicios
               </Link>
             </div>
             <div className="anim-in anim-d5 landing-hero-facts">
@@ -83,8 +87,8 @@ export default function LandingPage() {
             <div className="landing-console">
               <div className="landing-console-top">
                 <div className="flex items-center gap-2">
-                  <span className="landing-console-mark">B</span>
-                  <span className="font-display text-xs font-semibold">Barber OS</span>
+                  <span className="landing-console-mark"><Scissors className="h-3 w-3" /></span>
+                  <span className="text-xs font-semibold tracking-[0.18em]" style={{ fontFamily: "var(--font-serif)" }}>HAIRCUT</span>
                 </div>
                 <span className="landing-live"><span /> En vivo</span>
               </div>
@@ -92,7 +96,7 @@ export default function LandingPage() {
                 <div className="flex items-end justify-between gap-4">
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.14em] text-slate-400">Agenda de hoy</p>
-                    <p className="mt-1 font-display text-lg font-semibold text-ink-900">12 citas · 3 por atender</p>
+                    <p className="mt-1 font-display text-lg font-semibold" style={{ color: "var(--ink)" }}>12 citas · 3 por atender</p>
                   </div>
                   <span className="landing-date">21 JUL</span>
                 </div>
@@ -122,6 +126,31 @@ export default function LandingPage() {
           <span>LEALTAD</span>
         </div>
       </section>
+
+      {/* Franja de garantías */}
+      <div className="landing-feature-strip">
+        <Reveal delay={0} className="landing-feature">
+          <span className="landing-feature-icon"><Timer className="h-5 w-5" /></span>
+          <span>
+            <strong>Reservas 24/7</strong>
+            <small>Cuando tú quieras</small>
+          </span>
+        </Reveal>
+        <Reveal delay={80} className="landing-feature">
+          <span className="landing-feature-icon"><Scissors className="h-5 w-5" /></span>
+          <span>
+            <strong>Barberos expertos</strong>
+            <small>Profesionales certificados</small>
+          </span>
+        </Reveal>
+        <Reveal delay={160} className="landing-feature">
+          <span className="landing-feature-icon"><CalendarCheck className="h-5 w-5" /></span>
+          <span>
+            <strong>Sin filas</strong>
+            <small>Tu tiempo es valioso</small>
+          </span>
+        </Reveal>
+      </div>
 
       {/* Experiencia interactiva antes / después */}
       <BarberOSExperience />
@@ -238,7 +267,7 @@ export default function LandingPage() {
       <PricingSection />
 
       {/* Testimonios (personajes de la propia demo) */}
-      <section className="landing-testimonials mx-auto max-w-6xl px-6 py-20">
+      <section id="testimonios" className="landing-testimonials mx-auto max-w-6xl px-6 py-20">
         <Reveal className="mx-auto mb-10 max-w-2xl text-center">
           <h2 className="font-display text-2xl font-bold tracking-tight">Lo que dicen en Barbería Partum</h2>
           <p className="mt-2 text-sm" style={{ color: "var(--ink-muted)" }}>
@@ -274,7 +303,7 @@ export default function LandingPage() {
       <FaqSection />
 
       {/* CTA final */}
-      <section className="landing-final">
+      <section id="contacto" className="landing-final">
         <Reveal className="mx-auto max-w-3xl px-6 py-20 text-center">
           <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
             Una barbería llena empieza con una agenda que cobra sola.
@@ -284,10 +313,10 @@ export default function LandingPage() {
             registrarte, sin tarjeta.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/login" className="card-hover rounded-full bg-white px-6 py-3 font-semibold text-brand-700 shadow-lg">
+            <Link href="/login" className="btn-gold card-hover rounded-full px-6 py-3 font-semibold shadow-lg">
               Probar la demo interactiva
             </Link>
-            <Link href="#precios" className="card-hover rounded-full border border-white/25 px-6 py-3 font-semibold backdrop-blur transition-colors hover:bg-white/10">
+            <Link href="#precios" className="card-hover rounded-full border border-white/25 px-6 py-3 font-semibold text-white backdrop-blur transition-colors hover:bg-white/10">
               Ver planes y precios
             </Link>
           </div>
@@ -310,7 +339,7 @@ function HeroAppointment({
 }) {
   return (
     <div className="hero-appointment">
-      <span className="font-num text-[10px] text-ink-900/55">{time}</span>
+      <span className="font-num text-[10px]" style={{ color: "var(--ink-muted)" }}>{time}</span>
       <span className="hero-appointment-avatar">{name.charAt(0)}</span>
       <span className="min-w-0 flex-1">
         <strong>{name}</strong>
@@ -340,7 +369,7 @@ function Stat({
         <div className="landing-card-icon">
           {icon}
         </div>
-        <p className="font-num text-3xl font-semibold tracking-tight text-ink-900">{value}</p>
+        <p className="font-num text-3xl font-semibold tracking-tight" style={{ color: "var(--ink)" }}>{value}</p>
         <p className="mt-1 text-sm font-medium">{label}</p>
         <p className="mt-1 text-xs leading-relaxed" style={{ color: "var(--ink-muted)" }}>
           {nota}

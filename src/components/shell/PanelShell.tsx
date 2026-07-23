@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   LogOut,
   PieChart,
+  Scissors,
   Settings,
   Sparkles,
   Users,
@@ -61,14 +62,14 @@ export function PanelShell({
         <Link href="/" className="app-brand">
           <span className="app-brand-mark">
             <span className="app-brand-pulse" />
-            B
+            <Scissors className="h-4 w-4" />
           </span>
-          <span className="font-display leading-none">
-            <span className="block text-sm font-bold tracking-tight text-white">
-              Barber <span className="text-mint-raw">OS</span>
+          <span className="leading-none">
+            <span className="block text-sm font-semibold tracking-[0.28em] text-white" style={{ fontFamily: "var(--font-serif)" }}>
+              HAIRCUT
             </span>
-            <span className="block text-[9px] uppercase tracking-[0.22em] text-white/40">
-              by Partum
+            <span className="block text-[9px] uppercase tracking-[0.3em] text-white/40">
+              Barbershop
             </span>
           </span>
         </Link>
@@ -110,9 +111,9 @@ export function PanelShell({
 
       <div className="app-main">
         <header className="app-mobile-header anim-in">
-          <Link href="/" className="flex items-center gap-2 font-display text-sm font-semibold text-white">
-            <span className="app-mobile-mark">B</span>
-            Barber <span className="text-mint-raw">OS</span>
+          <Link href="/" className="flex items-center gap-2 text-sm font-semibold tracking-[0.24em] text-white" style={{ fontFamily: "var(--font-serif)" }}>
+            <span className="app-mobile-mark"><Scissors className="h-3.5 w-3.5" /></span>
+            HAIRCUT
           </Link>
           <button
             onClick={() => {
@@ -173,10 +174,10 @@ export function KpiPastel({
         <span className="kpi-card-icon">
           {icon}
         </span>
-        <span className="text-xs font-medium text-ink-900/70">{label}</span>
+        <span className="text-xs font-medium" style={{ color: "var(--ink-muted)" }}>{label}</span>
       </div>
-      <p className="font-num text-2xl font-semibold tabular-nums tracking-tight text-ink-900">{value}</p>
-      {nota && <p className="mt-1 text-[11px] leading-relaxed text-ink-900/55">{nota}</p>}
+      <p className="font-num text-2xl font-semibold tabular-nums tracking-tight" style={{ color: "var(--ink)" }}>{value}</p>
+      {nota && <p className="mt-1 text-[11px] leading-relaxed" style={{ color: "var(--ink-muted)" }}>{nota}</p>}
     </div>
   );
 }

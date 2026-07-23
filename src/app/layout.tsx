@@ -1,17 +1,26 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Outfit } from "next/font/google";
+import { Cormorant_Garamond, IBM_Plex_Mono, Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
+// Display grotesk para titulares grandes ("Tu estilo, nuestra pasión.")
 const outfit = Outfit({
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
   variable: "--font-outfit",
 });
 
-const plexSans = IBM_Plex_Sans({
+// Cuerpo — sans humanista, legible sobre superficies oscuras
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-plex",
+});
+
+// Serif elegante reservada al logotipo HAIRCUT y acentos editoriales
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-serif",
 });
 
 const plexMono = IBM_Plex_Mono({
@@ -21,9 +30,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Barber OS by Partum",
+  title: "HAIRCUT · Barbershop",
   description:
-    "El sistema núcleo para barberías y barberos independientes: agenda, pago anticipado, servicio a domicilio y lealtad en un solo lugar.",
+    "Tu estilo, nuestra pasión. Reserva tu cita en segundos y gestiona toda la barbería —agenda, pagos y clientes— desde un solo lugar.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -31,13 +40,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="es"
       suppressHydrationWarning
-      className={`${outfit.variable} ${plexSans.variable} ${plexMono.variable}`}
+      className={`dark ${outfit.variable} ${jakarta.variable} ${cormorant.variable} ${plexMono.variable}`}
     >
       <body className="antialiased">
         {children}
         <footer className="site-footer">
-          <span>Barber OS</span>
-          <span>Operación barbería conectada · Partum Design</span>
+          <span>HAIRCUT Barbershop</span>
+          <span>Sistema de barbería conectada · Partum Design</span>
         </footer>
       </body>
     </html>
