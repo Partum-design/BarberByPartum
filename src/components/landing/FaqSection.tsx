@@ -49,7 +49,8 @@ export function FaqSection() {
               >
                 <button
                   onClick={() => setAbierta(abierto ? null : i)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-ink-900"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold"
+                  style={{ color: "var(--ink)" }}
                 >
                   {item.q}
                   <ChevronDown

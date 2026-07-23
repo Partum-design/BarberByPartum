@@ -46,7 +46,7 @@ export function BarberOSExperience() {
             El cambio se entiende cuando lo puedes tocar.
           </h2>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg">
-            Compara la operación fragmentada con el flujo que queda después de centralizarla en Barber OS.
+            Compara la operación fragmentada con el flujo que queda después de centralizarla en HAIRCUT.
             Cambia de vista y prueba una cita confirmada.
           </p>
         </Reveal>
@@ -56,7 +56,7 @@ export function BarberOSExperience() {
             <div className="mode-card">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-mint-raw">Vista de operación</p>
               <div className="comparison-control mt-5">
-                <div className="comparison-labels"><button type="button" onClick={() => changeMode("antes")} className={!isAfter ? "is-active" : ""}>Antes</button><button type="button" onClick={() => changeMode("despues")} className={isAfter ? "is-active" : ""}>Con Barber OS</button></div>
+                <div className="comparison-labels"><button type="button" onClick={() => changeMode("antes")} className={!isAfter ? "is-active" : ""}>Antes</button><button type="button" onClick={() => changeMode("despues")} className={isAfter ? "is-active" : ""}>Con HAIRCUT</button></div>
                 <input
                   type="range"
                   min="0"
@@ -98,7 +98,7 @@ export function BarberOSExperience() {
               <div className="board-topbar">
                 <div className="flex items-center gap-2">
                   <span className={`board-mark ${!isAfter ? "is-before" : ""}`}>{isAfter ? "B" : "!"}</span>
-                  <span className="font-display text-sm font-semibold text-white">{isAfter ? "Barber OS" : "Operación fragmentada"}</span>
+                  <span className="font-display text-sm font-semibold text-white">{isAfter ? "HAIRCUT" : "Operación fragmentada"}</span>
                   <span className="board-divider" />
                   <span className="hidden text-xs text-white/45 sm:inline">{isAfter ? "Centro de operación" : "Vista manual"}</span>
                 </div>
@@ -111,7 +111,7 @@ export function BarberOSExperience() {
                 <div className="board-intro">
                   <div>
                     <p className="text-xs font-medium text-slate-500">Martes, 21 de julio</p>
-                    <h3 className="mt-1 font-display text-xl font-semibold text-ink-900">Buenos días, equipo.</h3>
+                    <h3 className="mt-1 font-display text-xl font-semibold" style={{ color: "var(--ink)" }}>Buenos días, equipo.</h3>
                   </div>
                   <button type="button" className="board-add" aria-label="Agregar una cita">
                     <Plus className="h-4 w-4" /> <span className="hidden sm:inline">Nueva cita</span>
@@ -190,7 +190,7 @@ function Kpi({ label, value, change, good, icon }: { label: string; value: strin
     <div className="board-kpi">
       <span className={`kpi-icon ${good ? "is-good" : ""}`}>{icon}</span>
       <p className="mt-3 text-xs text-slate-500">{label}</p>
-      <p className="mt-1 font-num text-xl font-semibold tracking-tight text-ink-900">{value}</p>
+      <p className="mt-1 font-num text-xl font-semibold tracking-tight" style={{ color: "var(--ink)" }}>{value}</p>
       <p className={`mt-1 text-[11px] ${good ? "text-accent-600" : "text-slate-400"}`}>{change}</p>
     </div>
   );
@@ -201,7 +201,7 @@ function Appointment({ name, time, type, state, done }: { name: string; time: st
     <div className="appointment-row">
       <div className="appointment-time"><span>{time}</span><span className="appointment-line" /></div>
       <div className="appointment-avatar">{name.charAt(0)}</div>
-      <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-ink-900">{name}</p><p className="truncate text-[11px] text-slate-500">{type}</p></div>
+      <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold" style={{ color: "var(--ink)" }}>{name}</p><p className="truncate text-[11px] text-slate-500">{type}</p></div>
       <span className={`appointment-state ${done ? "is-done" : ""}`}>{done && <Check className="h-3 w-3" />}{state}</span>
     </div>
   );
