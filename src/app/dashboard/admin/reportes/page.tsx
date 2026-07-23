@@ -23,12 +23,12 @@ const mxnCompact = new Intl.NumberFormat("es-MX", { style: "currency", currency:
 
 // Paleta categórica validada (dataviz skill): pasos claros para superficie
 // clara, pasos oscuros para superficie oscura — mismo orden, sin ciclarla.
-const CATEGORICAL_LIGHT = ["#583B21", "#780C19", "#9B1525", "#D10920", "#DFAC46"];
-const CATEGORICAL_DARK = ["#EEC980", "#DFAC46", "#D10920", "#9B1525", "#780C19"];
-const INK_MUTED_LIGHT = "#857261";
-const INK_MUTED_DARK = "#EBB9BF";
-const GRID_LIGHT = "#E7E3DC";
-const GRID_DARK = "#780C19";
+const CATEGORICAL_LIGHT = ["#10162E", "#5C2015", "#8F3320", "#B4432A", "#A5822F"];
+const CATEGORICAL_DARK = ["#CBA135", "#A5822F", "#B4432A", "#8F3320", "#5C2015"];
+const INK_MUTED_LIGHT = "#756A5A";
+const INK_MUTED_DARK = "#E2C7C0";
+const GRID_LIGHT = "#E6DCC8";
+const GRID_DARK = "#5C2015";
 
 function useEsDark() {
   const [esOscuro, setEsOscuro] = useState(false);
