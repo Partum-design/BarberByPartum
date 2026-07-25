@@ -1,105 +1,24 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Float } from "@react-three/drei";
-import * as THREE from "three";
+import { Stage } from "@/components/three/Stage";
+import { PosteBarberia } from "@/components/three/BarberPoleModel";
 
-// Textura generada en canvas: franjas diagonales oro/oxblood/marfil —
-// el giro sobre el eje vertical crea la ilusión clásica del poste de barbería.
-function useStripeTexture() {
-  return useMemo(() => {
-    const size = 256;
-    const canvas = document.createElement("canvas");
-    canvas.width = size;
-    canvas.height = size;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return null;
-
-    ctx.fillStyle = "#f6f0e4";
-    ctx.fillRect(0, 0, size, size);
-
-    const bandas = ["#8f3320", "#f6f0e4", "#cba135", "#f6f0e4"];
-    const ancho = size / 3;
-    ctx.save();
-    ctx.translate(size / 2, size / 2);
-    ctx.rotate(Math.PI / 4);
-    ctx.translate(-size, -size);
-    for (let i = 0; i < 24; i++) {
-      ctx.fillStyle = bandas[i % bandas.length];
-      ctx.fillRect(i * ancho, 0, ancho, size * 3);
-    }
-    ctx.restore();
-
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.wrapS = THREE.RepeatWrapping;
-    texture.wrapT = THREE.RepeatWrapping;
-    texture.repeat.set(1, 2.4);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    return texture;
-  }, []);
-}
-
-function Pole() {
-  const group = useRef<THREE.Group>(null);
-  const texture = useStripeTexture();
-
-  useFrame((_, delta) => {
-    if (!group.current) return;
-    group.current.rotation.y += delta * 0.5;
-  });
-
-  return (
-    <group ref={group} rotation={[0, 0, 0.1]}>
-      <mesh>
-        <cylinderGeometry args={[0.58, 0.58, 2.5, 48, 1, true]} />
-        {texture ? (
-          <meshStandardMaterial map={texture} roughness={0.4} metalness={0.15} side={THREE.DoubleSide} />
-        ) : (
-          <meshStandardMaterial color="#cba135" roughness={0.4} metalness={0.15} />
-        )}
-      </mesh>
-      <mesh position={[0, 1.38, 0]}>
-        <sphereGeometry args={[0.4, 32, 32]} />
-        <meshStandardMaterial color="#cba135" roughness={0.2} metalness={0.75} />
-      </mesh>
-      <mesh position={[0, -1.38, 0]}>
-        <cylinderGeometry args={[0.46, 0.6, 0.28, 32]} />
-        <meshStandardMaterial color="#152a1d" roughness={0.35} metalness={0.5} />
-      </mesh>
-    </group>
-  );
-}
-
-// Decoración 3D del panel: un poste de barbería simple girando, sin
-// OrbitControls (no captura el gesto del usuario ni hace scroll-jacking).
+/**
+ * Poste de barbería del hero de producto. Mismo nombre y mismas clases
+ * (`.barber-pole-scene` / `.barber-pole-fallback`) que la versión anterior;
+ * por dentro, hélices con volumen dentro de una funda de vidrio y remates
+ * torneados, en lugar de un cilindro con una textura pintada.
+ */
 export function BarberPole() {
-  const [webglAvailable, setWebglAvailable] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    const canvas = document.createElement("canvas");
-    const context = canvas.getContext("webgl2") ?? canvas.getContext("webgl");
-    setWebglAvailable(Boolean(context));
-  }, []);
-
-  if (webglAvailable !== true) {
-    return <div className="barber-pole-fallback pointer-events-none" aria-hidden="true" />;
-  }
-
   return (
-    <div className="barber-pole-scene pointer-events-none" aria-hidden="true">
-      <Canvas
-        dpr={[1, 1.5]}
-        camera={{ position: [0, 0, 5], fov: 36 }}
-        gl={{ alpha: true, antialias: true, powerPreference: "default", failIfMajorPerformanceCaveat: false }}
-      >
-        <ambientLight intensity={0.6} />
-        <pointLight color="#cba135" position={[2.2, 2, 3]} intensity={1.6} />
-        <pointLight color="#8f3320" position={[-2, -1.4, 2]} intensity={1.1} />
-        <Float speed={1.15} rotationIntensity={0.12} floatIntensity={0.55}>
-          <Pole />
-        </Float>
-      </Canvas>
-    </div>
+    <Stage
+      className="barber-pole-scene"
+      fallbackClassName="barber-pole-fallback"
+      camera={[0, 0, 5.2]}
+      fov={36}
+      sombra={false}
+    >
+      <PosteBarberia escala={0.86} />
+    </Stage>
   );
 }
