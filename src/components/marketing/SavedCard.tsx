@@ -1,25 +1,37 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Activity, Check, CheckCircle2, RotateCcw, ShieldCheck, Wifi } from "lucide-react";
-import { MastercardMark, VisaMark } from "@/components/payments/BrandMarks";
+import { Check, CheckCircle2, RotateCcw, Scissors, ShieldCheck, Wifi } from "lucide-react";
+import { AmexMark, MastercardMark, VisaMark } from "@/components/payments/BrandMarks";
+
+export type MarcaTarjeta = "visa" | "mastercard" | "amex";
 
 type SavedCardProps = {
   nombre?: string;
   toast?: boolean;
   trust?: boolean;
-  brand?: "visa" | "mastercard";
+  brand?: MarcaTarjeta;
   last4?: string;
+  vence?: string;
   active?: boolean;
   onSelect?: () => void;
 };
 
+/**
+ * Tarjeta digital de pago con giro.
+ *
+ * Toda la maquetación interior se mide en unidades de contenedor (`cqw`, ver
+ * `globals.css`), de modo que la pieza escala completa a cualquier ancho y
+ * ninguna de las dos caras se recorta al girarla. Por eso aquí no hay tamaños
+ * de texto en el marcado: el componente sólo aporta la estructura.
+ */
 export function SavedCard({
   nombre = "Mariana Gutiérrez",
   toast = true,
   trust = true,
   brand = "visa",
   last4 = "5521",
+  vence = "09/29",
   active = false,
   onSelect,
 }: SavedCardProps) {
@@ -46,9 +58,12 @@ export function SavedCard({
     el.style.setProperty("--ry", "0deg");
   }
 
-  const cardMark = brand === "visa"
-    ? <VisaMark className="h-7 w-auto text-white" />
-    : <MastercardMark compact className="h-8 w-auto text-white" />;
+  const marcas: Record<MarcaTarjeta, React.ReactNode> = {
+    visa: <VisaMark className="saved-card-mark" />,
+    mastercard: <MastercardMark compact className="saved-card-mark" />,
+    amex: <AmexMark className="saved-card-mark" />,
+  };
+  const cardMark = marcas[brand];
 
   return (
     <div className={`saved-card-wrap relative mx-auto w-full max-w-sm ${active ? "is-active" : ""}`}>
@@ -63,42 +78,63 @@ export function SavedCard({
       <div ref={sceneRef} onPointerMove={onMove} onPointerLeave={resetTilt} className="card-3d-scene relative z-10">
         <div className="card-3d">
           <div className={`saved-card-flipper ${flipped ? "is-flipped" : ""}`}>
+            {/* Frente */}
             <div className="saved-card-face saved-card-front">
               <div className="card-shine pointer-events-none absolute inset-0" aria-hidden />
-              <Activity className="saved-card-watermark" strokeWidth={1.25} aria-hidden />
-              <div className="relative flex items-start justify-between">
+              <Scissors className="saved-card-watermark" strokeWidth={1.1} aria-hidden />
+
+              <div className="saved-card-head">
+                <p className="saved-card-brand">
+                  HAIRCUT
+                  <small>Barbershop</small>
+                </p>
+                <Wifi className="rotate-90" aria-hidden />
+              </div>
+
+              <div className="saved-card-chip" aria-hidden>
+                <i />
+                <i />
+                <i />
+              </div>
+
+              <p className="saved-card-number">
+                <span>••••</span>
+                <span>••••</span>
+                <span>••••</span>
+                <span>{last4}</span>
+              </p>
+
+              <div className="saved-card-foot">
                 <div>
-                  <p className="text-sm font-semibold tracking-[0.24em]" style={{ fontFamily: "var(--font-serif)" }}>HAIRCUT</p>
-                  <p className="text-[9px] uppercase tracking-[0.28em] text-white/60">Barbershop</p>
+                  <p className="saved-card-foot-label">Titular</p>
+                  <p className="saved-card-foot-value">{nombre}</p>
                 </div>
-                <Wifi className="h-5 w-5 rotate-90 text-white/75" aria-hidden />
-              </div>
-              <div className="saved-card-chip" aria-hidden><i /><i /><i /></div>
-              <div className="font-num relative mt-5 flex items-center gap-2 text-base text-white sm:text-lg">
-                <span className="tracking-[0.18em]">••••</span><span className="tracking-[0.18em]">••••</span>
-                <span className="tracking-[0.18em]">••••</span><span className="tracking-[0.1em]">{last4}</span>
-              </div>
-              <div className="relative mt-5 flex items-end justify-between gap-4">
-                <div className="min-w-0">
-                  <p className="text-[9px] uppercase tracking-wide text-white/55">Titular</p>
-                  <p className="truncate text-sm font-medium">{nombre}</p>
-                </div>
-                <div className="flex shrink-0 items-end gap-4">
-                  <div className="text-right"><p className="text-[9px] uppercase tracking-wide text-white/55">Vence</p><p className="font-num text-sm">09/29</p></div>
+                <div className="saved-card-foot-right">
+                  <div>
+                    <p className="saved-card-foot-label">Vence</p>
+                    <p className="saved-card-foot-value">{vence}</p>
+                  </div>
                   {cardMark}
                 </div>
               </div>
             </div>
 
+            {/* Reverso */}
             <div className="saved-card-face saved-card-back">
               <div className="saved-card-strip" />
-              <div className="mt-5 px-1">
-                <p className="text-[9px] uppercase tracking-[0.16em] text-white/50">Firma autorizada</p>
-                <div className="saved-card-signature"><span>{nombre}</span><b>482</b></div>
-                <div className="mt-5 flex items-end justify-between">
-                  <div><p className="text-[9px] uppercase tracking-[0.16em] text-white/50">Método protegido</p><p className="mt-1 text-xs text-white/75">Tokenizado · datos cifrados</p></div>
-                  {cardMark}
+              <div className="saved-card-back-body">
+                <p className="saved-card-foot-label">Firma autorizada</p>
+                <div className="saved-card-signature">
+                  <span>{nombre}</span>
+                  <b>•••</b>
                 </div>
+              </div>
+              <div className="saved-card-back-foot">
+                <div className="min-w-0">
+                  <p className="saved-card-foot-label">Método protegido</p>
+                  <p>Tokenizado · datos cifrados de extremo a extremo</p>
+                </div>
+                {cardMark}
               </div>
             </div>
           </div>
@@ -108,7 +144,13 @@ export function SavedCard({
       <div className="saved-card-actions">
         {onSelect && (
           <button type="button" onClick={onSelect} className={active ? "is-selected" : ""} aria-pressed={active}>
-            {active ? <><Check /> Activa</> : "Usar esta tarjeta"}
+            {active ? (
+              <>
+                <Check /> Activa
+              </>
+            ) : (
+              "Usar esta tarjeta"
+            )}
           </button>
         )}
         <button type="button" onClick={() => setFlipped((value) => !value)} aria-pressed={flipped}>

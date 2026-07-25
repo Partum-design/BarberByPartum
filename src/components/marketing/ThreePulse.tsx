@@ -1,75 +1,33 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Float } from "@react-three/drei";
-import * as THREE from "three";
+import { Stage } from "@/components/three/Stage";
+import { Tijeras } from "@/components/three/Shears";
 
-function PulseObject() {
-  const group = useRef<THREE.Group>(null);
-
-  useFrame(({ clock }) => {
-    if (!group.current) return;
-    const t = clock.getElapsedTime();
-    group.current.rotation.y = t * 0.16;
-    group.current.rotation.z = Math.sin(t * 0.5) * 0.08;
-    group.current.scale.setScalar(1 + Math.sin(t * 1.2) * 0.025);
-  });
-
-  return (
-    <group ref={group}>
-      <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[1.05, 0.018, 12, 96]} />
-        <meshBasicMaterial color="#CBA135" transparent opacity={0.82} />
-      </mesh>
-      <mesh rotation={[Math.PI / 2, 0.6, 0]}>
-        <torusGeometry args={[1.32, 0.012, 12, 96]} />
-        <meshBasicMaterial color="#B4432A" transparent opacity={0.4} />
-      </mesh>
-      <mesh>
-        <icosahedronGeometry args={[0.62, 2]} />
-        <meshStandardMaterial
-          color="#8F3320"
-          emissive="#A5822F"
-          emissiveIntensity={0.75}
-          roughness={0.3}
-          metalness={0.45}
-          wireframe
-          transparent
-          opacity={0.78}
-        />
-      </mesh>
-      <pointLight color="#CBA135" intensity={2} distance={4} />
-    </group>
-  );
-}
-
-// Decoración 3D sin OrbitControls: no captura el gesto del usuario y no hace scroll-jacking.
+/**
+ * Pieza 3D del hero de marketing: la tijera de barbero, modelada a partir de
+ * perfiles reales y flotando lentamente mientras abre y cierra sobre su
+ * pivote.
+ *
+ * Una sola pieza, bien iluminada, en vez de un bodegón de objetos pequeños:
+ * a este tamaño en pantalla, un segundo objeto compite con el titular y
+ * ninguno de los dos se lee.
+ *
+ * Conserva el nombre y el contrato del componente anterior (sin props, mismas
+ * clases `.three-pulse` / `.three-pulse-fallback`) para que ninguna página que
+ * lo use tenga que cambiar.
+ */
 export function ThreePulse() {
-  const [webglAvailable, setWebglAvailable] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    const canvas = document.createElement("canvas");
-    const context = canvas.getContext("webgl2") ?? canvas.getContext("webgl");
-    setWebglAvailable(Boolean(context));
-  }, []);
-
-  if (webglAvailable !== true) {
-    return <div className="three-pulse three-pulse-fallback pointer-events-none" aria-hidden="true" />;
-  }
-
   return (
-    <div className="three-pulse pointer-events-none" aria-hidden="true">
-      <Canvas
-        dpr={[1, 1.5]}
-        camera={{ position: [0, 0, 3.8], fov: 42 }}
-        gl={{ alpha: true, antialias: true, powerPreference: "default", failIfMajorPerformanceCaveat: false }}
-      >
-        <ambientLight intensity={0.35} />
-        <Float speed={1.1} rotationIntensity={0.18} floatIntensity={0.35}>
-          <PulseObject />
-        </Float>
-      </Canvas>
-    </div>
+    <Stage
+      className="three-pulse"
+      fallbackClassName="three-pulse three-pulse-fallback"
+      camera={[0, 0.15, 5.9]}
+      fov={34}
+      sombraY={-1.7}
+    >
+      <group position={[-0.1, 0.15, 0]}>
+        <Tijeras escala={0.62} />
+      </group>
+    </Stage>
   );
 }

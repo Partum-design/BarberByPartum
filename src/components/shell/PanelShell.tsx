@@ -3,38 +3,49 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  Boxes,
   CalendarDays,
   ClipboardList,
   Clock3,
   CreditCard,
   LayoutDashboard,
   LogOut,
+  Megaphone,
   PieChart,
+  Plug,
   Scissors,
   Settings,
   Sparkles,
+  Tags,
   Users,
+  Wallet,
 } from "lucide-react";
 import type { RolDemo, SesionDemo } from "@/lib/demo-store";
 
-type NavItem = { label: string; href: string; icon: React.ReactNode };
+type NavItem = { label: string; corto?: string; href: string; icon: React.ReactNode };
 
 const NAV: Record<RolDemo, NavItem[]> = {
   barbero: [
     { label: "Mi agenda", href: "/dashboard/barbero", icon: <CalendarDays className="h-4 w-4" /> },
     { label: "Fichas", href: "/dashboard/barbero/fichas", icon: <ClipboardList className="h-4 w-4" /> },
     { label: "Horarios", href: "/dashboard/barbero/horarios", icon: <Clock3 className="h-4 w-4" /> },
-    { label: "Configuración", href: "/dashboard/barbero/configuracion", icon: <Settings className="h-4 w-4" /> },
+    { label: "Configuración", corto: "Ajustes", href: "/dashboard/barbero/configuracion", icon: <Settings className="h-4 w-4" /> },
   ],
   admin: [
     { label: "Panel", href: "/dashboard/admin", icon: <LayoutDashboard className="h-4 w-4" /> },
-    { label: "Equipo de barberos", href: "/dashboard/admin/equipo", icon: <Users className="h-4 w-4" /> },
+    { label: "Marketing", href: "/dashboard/admin/marketing", icon: <Megaphone className="h-4 w-4" /> },
+    { label: "Clientes", href: "/dashboard/admin/clientes", icon: <Users className="h-4 w-4" /> },
+    { label: "Equipo de barberos", corto: "Equipo", href: "/dashboard/admin/equipo", icon: <Scissors className="h-4 w-4" /> },
+    { label: "Servicios", href: "/dashboard/admin/servicios", icon: <Tags className="h-4 w-4" /> },
+    { label: "Inventario", href: "/dashboard/admin/inventario", icon: <Boxes className="h-4 w-4" /> },
+    { label: "Caja y finanzas", corto: "Caja", href: "/dashboard/admin/caja", icon: <Wallet className="h-4 w-4" /> },
     { label: "Reportes", href: "/dashboard/admin/reportes", icon: <PieChart className="h-4 w-4" /> },
-    { label: "Configuración", href: "/dashboard/admin/configuracion", icon: <Settings className="h-4 w-4" /> },
+    { label: "Integraciones", corto: "Conexiones", href: "/dashboard/admin/integraciones", icon: <Plug className="h-4 w-4" /> },
+    { label: "Configuración", corto: "Ajustes", href: "/dashboard/admin/configuracion", icon: <Settings className="h-4 w-4" /> },
   ],
   cliente: [
     { label: "Mi cuenta", href: "/cuenta", icon: <LayoutDashboard className="h-4 w-4" /> },
-    { label: "Agendar cita", href: "/reservar", icon: <CalendarDays className="h-4 w-4" /> },
+    { label: "Agendar cita", corto: "Agendar", href: "/reservar", icon: <CalendarDays className="h-4 w-4" /> },
     { label: "Pagos", href: "/cuenta/pagos", icon: <CreditCard className="h-4 w-4" /> },
     { label: "Recompensas", href: "/cuenta/recompensas", icon: <Sparkles className="h-4 w-4" /> },
   ],
@@ -128,7 +139,13 @@ export function PanelShell({
 
         <div className="app-page">{children}</div>
 
-        <nav className="app-mobile-nav" aria-label="Navegación móvil">
+        {/* Con más de cuatro módulos la rejilla fija de la barra móvil apretaría
+            las etiquetas hasta hacerlas ilegibles; a partir de ahí pasa a un
+            carril deslizable. */}
+        <nav
+          className={`app-mobile-nav ${items.length > 4 ? "is-dense" : ""}`}
+          aria-label="Navegación móvil"
+        >
           {items.map((item) => (
             <Link
               key={item.label}
@@ -137,7 +154,7 @@ export function PanelShell({
               className={`app-mobile-item ${item.label === activo ? "is-active" : ""}`}
             >
               {item.icon}
-              <span>{item.label.replace("Configuración", "Ajustes").replace("Equipo barbero", "Equipo")}</span>
+              <span>{item.corto ?? item.label}</span>
             </Link>
           ))}
         </nav>

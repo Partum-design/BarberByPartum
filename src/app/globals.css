@@ -4,24 +4,29 @@
    de modo que toda la app viva en el tema oscuro "HAIRCUT". */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* HAIRCUT Barbershop — paleta "Onyx & Gold": negro cálido de fondo, superficies de
-   vidrio oscuro, oro pulido como acento único y verde salvia sólo para estados de
-   éxito. Fiel al mockup: elegante, nocturno, premium. */
+/* HAIRCUT Barbershop — sistema "Onyx Atelier".
+   Base onyx cálido, rampa de latón pulido como único acento de acción, oxblood
+   reservado a la herencia del oficio (poste, ornamento, 3D) y verdigris exclusivo
+   para estados de éxito. Ver docs/PLAN_REDISENO_2026.md. */
 @theme {
-  --color-brand-50: #f6ecd6;
-  --color-brand-100: #eeddb4;
-  --color-brand-200: #ddc386;
-  --color-brand-400: #d3ad64;
-  --color-brand-500: #c8a052;
-  --color-brand-600: #e0bd77;
-  --color-brand-700: #e8c88a;
+  --color-brand-50: #f8eed7;
+  --color-brand-100: #f0dfb6;
+  --color-brand-200: #e0c78c;
+  --color-brand-400: #d5b06a;
+  --color-brand-500: #cfa651;
+  --color-brand-600: #e6c576;
+  --color-brand-700: #eed296;
   --color-brand-900: #100d09;
 
-  --color-accent-100: #f3e7c6;
+  --color-accent-100: #f5eacb;
   --color-accent-400: #e6c576;
   --color-accent-500: #cfa651;
   --color-accent-600: #a67f34;
   --color-mint-raw: #e6c576;
+
+  --color-oxblood-400: #b0453a;
+  --color-oxblood-500: #8f3320;
+  --color-oxblood-600: #6b2418;
 
   --color-cyan-50: #1a160f;
   --color-cyan-100: #211b12;
@@ -33,32 +38,56 @@
   --color-pastel-durazno: #1b1610;
   --color-teal-panel: #14110b;
 
-  --color-navy-950: #0a0908;
+  --color-navy-950: #060504;
   --color-navy-900: #100d09;
-  --color-navy-800: #1a160f;
+  --color-navy-800: #1e1911;
 
   --color-pine-900: #14110b;
   --color-pine-800: #5cc08d;
   --color-pine-700: #4bb07d;
 
-  --color-ink-950: #0a0908;
+  --color-ink-950: #060504;
   --color-ink-900: #100d09;
 
   --font-display: var(--font-outfit), "Outfit", ui-sans-serif, sans-serif;
   --font-body: var(--font-plex), "Plus Jakarta Sans", ui-sans-serif, sans-serif;
-  --font-serif: var(--font-serif), "Cormorant Garamond", ui-serif, serif;
+  --font-serif: var(--font-serif), "Playfair Display", ui-serif, serif;
+  --font-sign: var(--font-bebas), "Bebas Neue", ui-sans-serif, sans-serif;
   --font-num: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
 }
 
 :root {
+  /* Superficies: 0 es el fondo de página, 4 la más elevada */
+  --surface-0: #060504;
+  --surface-1: #0a0806;
+  --surface-2: #100d09;
+  --surface-3: #17130c;
+  --surface-4: #1e1911;
+
   --bg: #0a0806;
   --card: #17130c;
-  --ink: #f3ecdb;
-  --ink-muted: rgba(243, 236, 219, 0.56);
+
+  /* Tinta hueso */
+  --ink: #f6f0e4;
+  --ink-muted: rgba(246, 240, 228, 0.62);
+  --ink-faint: rgba(246, 240, 228, 0.4);
+  --ink-ghost: rgba(246, 240, 228, 0.24);
+
   --line: rgba(240, 224, 190, 0.1);
+  --line-strong: rgba(240, 224, 190, 0.18);
+
+  /* Rampa de latón */
+  --brass-50: #f8eed7;
+  --brass-100: #f0dfb6;
+  --gold-soft: #f0dfb6;
   --gold: #e6c576;
-  --gold-soft: #f0d9a6;
   --gold-deep: #b7924d;
+  --brass-800: #8a6c33;
+
+  /* Herencia de oficio */
+  --oxblood: #8f3320;
+  --oxblood-soft: #b0453a;
+
   --vital: #e6c576;
   --pulse: #cfa651;
   --signal: #e0bd77;
@@ -66,34 +95,89 @@
   --deep: #9a7433;
   --night: #17130c;
   --ok: #5cc08d;
+  --warn: #d9a441;
+  --danger: #e06c64;
+
+  /* Materia: filete de luz y elevación en cuatro niveles */
+  --bevel: inset 0 1px 0 rgba(246, 240, 228, 0.06);
+  --bevel-strong: inset 0 1px 0 rgba(246, 240, 228, 0.11);
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 20px -14px rgba(0, 0, 0, 0.7);
+  --elev-2: 0 2px 4px rgba(0, 0, 0, 0.45), 0 18px 40px -26px rgba(0, 0, 0, 0.8);
+  --elev-3: 0 4px 8px rgba(0, 0, 0, 0.4), 0 32px 70px -40px rgba(0, 0, 0, 0.85);
+  --elev-4: 0 8px 16px rgba(0, 0, 0, 0.4), 0 55px 110px -55px rgba(0, 0, 0, 0.92);
+  --glow-brass: 0 0 0 1px rgba(230, 197, 118, 0.22), 0 18px 44px -22px rgba(230, 197, 118, 0.4);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
   --bg: #0a0806;
   --card: #17130c;
-  --ink: #f3ecdb;
-  --ink-muted: rgba(243, 236, 219, 0.56);
+  --ink: #f6f0e4;
+  --ink-muted: rgba(246, 240, 228, 0.62);
   --line: rgba(240, 224, 190, 0.1);
 }
 
 body {
   background:
-    radial-gradient(circle at 82% -8%, rgba(230, 197, 118, 0.08), transparent 42%),
-    radial-gradient(circle at 8% 108%, rgba(230, 197, 118, 0.05), transparent 46%),
+    radial-gradient(ellipse 80% 55% at 82% -12%, rgba(230, 197, 118, 0.09), transparent 62%),
+    radial-gradient(ellipse 70% 50% at 6% 108%, rgba(143, 51, 32, 0.07), transparent 60%),
     var(--bg);
   background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-body);
   min-width: 320px;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Logotipo HAIRCUT — serif con tracking amplio */
+/* Grano de película sobre toda la página. Sin coste de red: el ruido es un SVG
+   inline. Rompe el banding de los degradados oscuros y da textura de materia. */
+.grain-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* Logotipo HAIRCUT — serif editorial con tracking amplio */
 .wordmark {
   font-family: var(--font-serif);
   font-weight: 600;
   letter-spacing: 0.34em;
   text-transform: uppercase;
+}
+
+/* Rotulación de letrero: condensada, versalita, tracking abierto */
+.sign {
+  font-family: var(--font-sign);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Filete de latón: divisor de 1 px que se apaga en los extremos */
+.hairline {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, rgba(230, 197, 118, 0.42), transparent);
+}
+
+/* Chevrón de poste de barbería — ornamento art déco reutilizable */
+.rule-chevron {
+  height: 0.5rem;
+  border-radius: 999px;
+  background-image: repeating-linear-gradient(
+    -55deg,
+    var(--oxblood) 0 0.5rem,
+    #f6f0e4 0.5rem 1rem,
+    var(--gold-deep) 1rem 1.5rem,
+    #f6f0e4 1.5rem 2rem
+  );
+  opacity: 0.85;
 }
 
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding: 1.25rem max(1rem, 4vw); color: rgba(243, 236, 219, 0.4); font-size: 0.62rem; }
@@ -118,20 +202,45 @@ h1, h2, h3, .font-display {
   font-feature-settings: "tnum";
 }
 
-/* Botón dorado reutilizable — degradado pulido con texto oscuro */
+/* Botón de latón pulido — la rampa tiene un punto especular alto y un pie
+   oscuro, que es lo que separa el latón real del "oro plano" de plástico. */
 .btn-gold {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  overflow: hidden;
   border-radius: 0.85rem;
-  background: linear-gradient(180deg, #f0d9a6 0%, #d8b060 52%, #c49a45 100%);
+  background: linear-gradient(177deg, #fbf1d9 0%, #edd49a 26%, #d3ac5f 58%, #b98f40 100%);
   color: #1a1408;
   font-weight: 700;
-  box-shadow: 0 12px 30px -14px rgba(216, 176, 96, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 -1px 0 rgba(90, 62, 15, 0.4) inset,
+    0 12px 30px -14px rgba(216, 176, 96, 0.65);
+  transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), filter 200ms var(--ease);
 }
-.btn-gold:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 18px 38px -16px rgba(216, 176, 96, 0.8); }
+/* Reflejo especular que barre la pieza al pasar el cursor */
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.5) 48%, transparent 66%);
+  transform: translateX(-120%);
+  transition: transform 620ms var(--ease);
+  pointer-events: none;
+}
+.btn-gold:hover::after { transform: translateX(120%); }
+.btn-gold:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 -1px 0 rgba(90, 62, 15, 0.4) inset,
+    0 20px 40px -16px rgba(216, 176, 96, 0.75);
+}
+.btn-gold:active { transform: translateY(0); filter: brightness(0.97); }
 
 /* --- Animaciones (sutiles, una sola vez al entrar / al hacer scroll) --- */
 @keyframes fade-up {
@@ -200,25 +309,85 @@ h1, h2, h3, .font-display {
   mix-blend-mode: overlay;
 }
 
-/* Tarjetas guardadas: giro independiente de la inclinación del escenario */
+/* ---------------------------------------------------------------------------
+   Tarjeta digital de pago
+
+   El problema del diseño anterior: la cara era `position:absolute` con
+   `overflow:hidden` sobre una caja de proporción fija, y todo el contenido
+   interior se medía en `rem`. En cuanto la tarjeta se estrechaba —rejilla de
+   dos columnas, móvil— el contenido, que seguía midiendo lo mismo, desbordaba
+   la caja y se recortaba; al girarla, la cara trasera se veía cortada.
+
+   La solución es una consulta de contenedor: la tarjeta declara
+   `container-type: inline-size` y **todo** lo que hay dentro se mide en `cqw`
+   (porcentaje del ancho de la tarjeta). Así la pieza escala entera, como una
+   tarjeta física fotografiada más cerca o más lejos, y no se corta a ningún
+   ancho. No hacen falta excepciones por punto de ruptura.
+   --------------------------------------------------------------------------- */
+.saved-card-wrap { container-type: inline-size; }
 .saved-card-glow { position: absolute; inset: 8% 4%; z-index: -1; border-radius: 3rem; background: rgb(230 197 118 / 0.22); filter: blur(38px); opacity: 0.7; }
 .saved-card-wrap.is-active .saved-card-glow { background: rgb(230 197 118 / 0.42); opacity: 1; }
-.saved-card-toast { position: absolute; right: -1rem; top: -1.4rem; z-index: 0; display: flex; align-items: center; gap: 0.45rem; border-radius: 1rem; background: #16130d; border: 1px solid rgb(255 255 255 / 0.1); padding: 0.7rem 0.9rem; color: #f3ecdb; font-size: 0.7rem; font-weight: 650; box-shadow: 0 18px 35px -20px rgb(0 0 0 / 0.8); }
+.saved-card-toast { position: absolute; right: -1rem; top: -1.4rem; z-index: 0; display: flex; align-items: center; gap: 0.45rem; border-radius: 1rem; background: #16130d; border: 1px solid rgb(255 255 255 / 0.1); padding: 0.7rem 0.9rem; color: #f6f0e4; font-size: 0.7rem; font-weight: 650; box-shadow: var(--elev-2); }
 .saved-card-toast svg { height: 1rem; width: 1rem; color: #e6c576; }
-.saved-card-flipper { position: relative; aspect-ratio: 1.58; transform-style: preserve-3d; transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+.saved-card-flipper {
+  position: relative;
+  aspect-ratio: 1.586;
+  transform-style: preserve-3d;
+  transition: transform 650ms var(--ease);
+}
 .saved-card-flipper.is-flipped { transform: rotateY(180deg); }
-.saved-card-face { position: absolute; inset: 0; overflow: hidden; border: 1px solid rgb(230 197 118 / 0.2); border-radius: 1.55rem; padding: 1.4rem; color: white; backface-visibility: hidden; box-shadow: 0 28px 55px -28px rgb(0 0 0 / 0.9); }
+
+.saved-card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgb(230 197 118 / 0.22);
+  border-radius: 5.5cqw;
+  padding: 6cqw;
+  color: white;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  box-shadow: var(--bevel), 0 28px 55px -28px rgb(0 0 0 / 0.9);
+}
 .saved-card-front { background: linear-gradient(135deg, #1a160f 0%, #2a2114 46%, #7a5f2b 108%); }
 .saved-card-back { transform: rotateY(180deg); background: linear-gradient(145deg, #14110b, #241d12 68%, #5f4a22); }
-.saved-card-watermark { position: absolute; right: -1.2rem; bottom: -1.2rem; height: 8rem; width: 8rem; color: rgb(230 197 118 / 0.12); }
-.saved-card-chip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; width: 2.5rem; height: 1.75rem; margin-top: 1.5rem; overflow: hidden; border-radius: 0.4rem; padding: 0.3rem; background: linear-gradient(135deg, #e6c576, #f4ebd8 65%, #b7924d); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+.saved-card-watermark { position: absolute; right: -4cqw; bottom: -5cqw; height: 32cqw; width: 32cqw; color: rgb(230 197 118 / 0.12); }
+
+/* Cabecera: marca y antena contactless */
+.saved-card-head { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 3cqw; }
+.saved-card-brand { font-family: var(--font-serif); font-size: 5cqw; font-weight: 600; letter-spacing: 0.24em; line-height: 1.1; }
+.saved-card-brand small { display: block; margin-top: 0.6cqw; color: rgb(255 255 255 / 0.6); font-family: var(--font-sign); font-size: 2.9cqw; letter-spacing: 0.26em; text-transform: uppercase; }
+.saved-card-head svg { height: 5.4cqw; width: 5.4cqw; flex: none; color: rgb(255 255 255 / 0.75); }
+
+.saved-card-chip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5cqw; width: 13cqw; height: 9.5cqw; margin-top: 5cqw; overflow: hidden; border-radius: 1.6cqw; padding: 1.1cqw; background: linear-gradient(135deg, #e6c576, #f4ebd8 65%, #b7924d); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
 .saved-card-chip i { border-right: 1px solid rgb(88 59 33 / 0.25); }
-.saved-card-strip { height: 2.7rem; margin: 1.2rem -1.4rem 0; background: #0d0b07; }
-.saved-card-signature { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 2rem; margin-top: 0.35rem; background: repeating-linear-gradient(-18deg, #e9e2d4 0 3px, #fff 3px 6px); padding-left: 0.7rem; color: #6b5836; }
-.saved-card-signature span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: cursive; font-size: 0.72rem; }
-.saved-card-signature b { align-self: stretch; display: flex; align-items: center; padding-inline: 0.65rem; background: white; color: #100d09; font-family: var(--font-num), monospace; font-size: 0.72rem; }
-.saved-card-actions { position: relative; z-index: 20; display: flex; justify-content: center; gap: 0.45rem; margin-top: 0.9rem; }
-.saved-card-actions button { display: inline-flex; min-height: 2.25rem; align-items: center; justify-content: center; gap: 0.4rem; border: 1px solid rgb(255 255 255 / 0.12); border-radius: 999px; background: rgb(255 255 255 / 0.03); padding: 0.45rem 0.8rem; color: var(--ink-muted); font-size: 0.69rem; font-weight: 650; transition: border-color 180ms ease, background 180ms ease, color 180ms ease; }
+
+.saved-card-number { position: relative; display: flex; align-items: center; gap: 2.6cqw; margin-top: 4.5cqw; font-family: var(--font-num); font-size: 6.4cqw; letter-spacing: 0.06em; white-space: nowrap; }
+.saved-card-number span:not(:last-child) { letter-spacing: 0.12em; }
+
+.saved-card-foot { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 3cqw; margin-top: auto; padding-top: 4cqw; }
+.saved-card-foot-label { color: rgb(255 255 255 / 0.55); font-family: var(--font-sign); font-size: 2.7cqw; letter-spacing: 0.16em; text-transform: uppercase; }
+.saved-card-foot-value { margin-top: 0.6cqw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 4cqw; font-weight: 500; }
+.saved-card-foot > div:first-child { min-width: 0; flex: 1 1 auto; }
+.saved-card-foot-right { display: flex; flex: none; align-items: flex-end; gap: 3.4cqw; }
+.saved-card-foot-right .saved-card-foot-value { font-family: var(--font-num); }
+.saved-card-mark { height: 7.6cqw; width: auto; max-width: 26cqw; }
+
+/* Cara trasera */
+.saved-card-strip { height: 12cqw; margin: 3cqw -6cqw 0; background: #0d0b07; }
+.saved-card-back-body { position: relative; margin-top: 5cqw; }
+.saved-card-signature { display: flex; align-items: center; justify-content: space-between; gap: 3cqw; height: 8.5cqw; margin-top: 1.4cqw; background: repeating-linear-gradient(-18deg, #e9e2d4 0 3px, #fff 3px 6px); padding-left: 2.6cqw; color: #6b5836; border-radius: 0.8cqw; }
+.saved-card-signature span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: "Segoe Script", "Brush Script MT", cursive; font-size: 3.4cqw; }
+.saved-card-signature b { align-self: stretch; display: flex; flex: none; align-items: center; padding-inline: 2.6cqw; background: white; color: #100d09; font-family: var(--font-num), monospace; font-size: 3.2cqw; border-radius: 0 0.8cqw 0.8cqw 0; }
+.saved-card-back-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 3cqw; margin-top: 5cqw; }
+.saved-card-back-foot p:last-child { margin-top: 1cqw; color: rgb(255 255 255 / 0.72); font-size: 3.2cqw; line-height: 1.4; }
+
+.saved-card-actions { position: relative; z-index: 20; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; margin-top: 0.9rem; }
+.saved-card-actions button { display: inline-flex; min-height: 2.25rem; align-items: center; justify-content: center; gap: 0.4rem; border: 1px solid rgb(255 255 255 / 0.12); border-radius: 999px; background: rgb(255 255 255 / 0.03); padding: 0.45rem 0.8rem; color: var(--ink-muted); font-size: 0.69rem; font-weight: 650; transition: border-color 180ms var(--ease), background 180ms var(--ease), color 180ms var(--ease); }
 .saved-card-actions button:hover, .saved-card-actions button.is-selected { border-color: #e6c576; background: rgb(230 197 118 / 0.1); color: var(--gold); }
 .saved-card-actions svg { height: 0.85rem; width: 0.85rem; }
 
@@ -452,11 +621,7 @@ h1, h2, h3, .font-display {
 @media (min-width: 1100px) {
   .payments-layout { grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 0.75fr); align-items: start; }
   .payments-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .payments-cards-grid .saved-card-face { padding: 1rem; }
-  .payments-cards-grid .saved-card-chip { height: 1.55rem; width: 2.25rem; margin-top: 0.75rem; }
-  .payments-cards-grid .saved-card-front .font-num { margin-top: 0.7rem; font-size: 0.78rem; }
-  .payments-cards-grid .saved-card-front > div:last-child { margin-top: 0.75rem; }
-  .payments-cards-grid .saved-card-strip { margin-inline: -1rem; }
+  /* Sin excepciones de tamaño: la tarjeta se mide en `cqw` y escala sola. */
 }
 .operations-board {
   overflow: hidden;
@@ -991,11 +1156,6 @@ h1, h2, h3, .font-display {
   .board-grid { grid-template-columns: 1fr; }
   .board-side-stack { grid-template-columns: 1fr; }
   .appointment-state { display: none; }
-  .saved-card-face { border-radius: 1.25rem; padding: 1.05rem; }
-  .saved-card-strip { margin-inline: -1.05rem; }
-  .saved-card-chip { margin-top: 1rem; }
-  .saved-card-front .font-num { margin-top: 0.75rem; font-size: 0.78rem; }
-  .saved-card-front > div:last-child { margin-top: 0.8rem; }
   .calendar-main { padding: 0.75rem; }
   .calendar-header { align-items: flex-start; flex-direction: column; }
   .calendar-nav { width: 100%; justify-content: space-between; }
@@ -1052,4 +1212,572 @@ h1, h2, h3, .font-display {
   .board-demo-button {
     transition: none;
   }
+}
+
+/* ==========================================================================
+   ONYX ATELIER — capa de refinamiento
+   Se aplica sobre las reglas anteriores sin renombrar ninguna clase, de modo
+   que ningún componente existente cambia de contrato. Aquí viven: la materia
+   (bisel, filete, grano), la tipografía editorial y los módulos nuevos.
+   ========================================================================== */
+
+/* --- Tipografía editorial ------------------------------------------------ */
+
+/* Los eyebrows y kickers pasan a rotulación condensada de letrero */
+.eyebrow,
+.kicker,
+.landing-eyebrow,
+.panel-hero-kicker,
+.calendar-kicker,
+.login-kicker,
+.app-nav-label {
+  font-family: var(--font-sign);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+}
+.eyebrow, .landing-eyebrow, .panel-hero-kicker { font-size: 0.78rem; }
+.kicker, .calendar-kicker, .login-kicker { font-size: 0.8rem; }
+.app-nav-label { font-size: 0.72rem; letter-spacing: 0.22em; }
+
+/* Titulares de marketing en serif de alto contraste; el producto se queda en
+   la display grotesca, que aguanta mejor las densidades de datos. */
+.landing-hero-copy h1,
+.landing-final h2,
+.booking-hero-copy h1 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 0.98;
+}
+.landing-hero-copy h1 span {
+  font-style: italic;
+  color: var(--gold);
+}
+.login-story-copy h1 { font-weight: 600; letter-spacing: -0.015em; }
+
+/* Cifras de letrero: los KPI grandes ganan presencia en condensada */
+.landing-console-kpis strong,
+.schedule-summary > strong {
+  font-family: var(--font-sign);
+  letter-spacing: 0.02em;
+}
+
+/* --- Materia: bisel y filete en toda superficie elevada ------------------ */
+
+.kpi-card,
+.mode-card,
+.landing-problem-card,
+.landing-step-card,
+.landing-quote-card,
+.landing-role-card,
+.pricing-card,
+.faq-item,
+.booking-context,
+.booking-panel,
+.calendar-overview,
+.schedule-layout,
+.payments-wallet,
+.payments-history,
+.operations-board,
+.landing-console,
+.app-sidebar,
+.app-mobile-header,
+.login-shell,
+.panel-hero {
+  box-shadow: var(--bevel), var(--elev-2);
+}
+.app-sidebar, .login-shell, .landing-console, .panel-hero { box-shadow: var(--bevel-strong), var(--elev-3); }
+
+/* Hairline de latón bajo la cabecera de cada página de producto */
+.app-page > header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 5.5rem;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+/* El borde superior del KPI pasa de barra plana a rampa de latón */
+.kpi-card::before {
+  background: linear-gradient(90deg, var(--kpi-accent, #e6c576), rgba(230, 197, 118, 0));
+  height: 2px;
+}
+
+/* --- Navegación y marca -------------------------------------------------- */
+
+.app-brand-mark,
+.app-mobile-mark,
+.landing-logo-mark,
+.login-brand-mark,
+.board-mark,
+.landing-console-mark {
+  background: linear-gradient(160deg, #fbf1d9 0%, #e6c576 38%, #b7924d 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 8px 18px -10px rgba(230, 197, 118, 0.55);
+}
+
+.app-nav-item.is-active,
+.app-mobile-item.is-active,
+.mode-tab.is-active {
+  background: linear-gradient(177deg, #f6e7c2, #d3ac5f 60%, #c09646);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 10px 22px -14px rgba(230, 197, 118, 0.6);
+}
+
+/* Cinta de chevrón bajo el logotipo del sidebar: el guiño al poste */
+.app-brand::after {
+  content: "";
+  position: absolute;
+  left: 0.35rem;
+  right: 0.35rem;
+  bottom: -0.55rem;
+  height: 2px;
+  border-radius: 999px;
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(143, 51, 32, 0.85) 0 6px,
+    rgba(246, 240, 228, 0.85) 6px 12px,
+    rgba(183, 146, 77, 0.85) 12px 18px,
+    rgba(246, 240, 228, 0.85) 18px 24px
+  );
+  opacity: 0.5;
+}
+.app-brand { position: relative; }
+
+/* --- Landing ------------------------------------------------------------- */
+
+.landing-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  z-index: 2;
+  background-image: repeating-linear-gradient(
+    -55deg,
+    var(--oxblood) 0 10px,
+    #f6f0e4 10px 20px,
+    var(--gold-deep) 20px 30px,
+    #f6f0e4 30px 40px
+  );
+  opacity: 0.34;
+}
+
+.landing-capability-strip { font-family: var(--font-sign); font-size: 0.74rem; letter-spacing: 0.2em; }
+
+/* --- Insignias ----------------------------------------------------------- */
+
+.badge { box-shadow: var(--bevel); }
+.badge-gold { background: rgb(230 197 118 / 0.14); color: #eed296; }
+.badge-ok { background: rgb(92 192 141 / 0.14); color: #7fd3a8; }
+.badge-warm { background: rgb(217 164 65 / 0.14); color: #e2b869; }
+.badge-danger { background: rgb(224 108 100 / 0.15); color: #ef9992; }
+
+/* --- Superficie de datos: tablas del panel ------------------------------- */
+
+.app-page table th {
+  font-family: var(--font-sign);
+  font-size: 0.76rem;
+  font-weight: 400;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.app-page table tbody tr { transition: background 160ms var(--ease); }
+.app-page table tbody tr:hover { background: rgb(230 197 118 / 0.04); }
+
+/* ==========================================================================
+   MÓDULOS NUEVOS — marketing, CRM, catálogo, inventario, caja, integraciones
+   ========================================================================== */
+
+/* Cabecera de módulo con pestañas */
+.module-tabs {
+  display: flex;
+  gap: 0.3rem;
+  overflow-x: auto;
+  margin-bottom: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.03);
+  padding: 0.3rem;
+  box-shadow: var(--bevel);
+  scrollbar-width: none;
+}
+.module-tabs::-webkit-scrollbar { display: none; }
+.module-tabs button {
+  flex: 1 0 auto;
+  min-height: 2.4rem;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 180ms var(--ease), background 180ms var(--ease);
+}
+.module-tabs button:hover { color: var(--ink); }
+.module-tabs button.is-active {
+  background: linear-gradient(177deg, #f6e7c2, #d3ac5f 60%, #c09646);
+  color: #1a1408;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset;
+}
+
+/* Aviso de origen de datos (vivo / demostración) */
+.data-source-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.02);
+  padding: 0.75rem 0.9rem;
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  box-shadow: var(--bevel);
+}
+.data-source-note svg { height: 0.95rem; width: 0.95rem; flex: none; margin-top: 0.1rem; color: var(--gold); }
+.data-source-note.is-live { border-color: rgb(92 192 141 / 0.3); }
+.data-source-note.is-live svg { color: var(--ok); }
+.data-source-note b { color: var(--ink); font-weight: 700; }
+
+/* Rejilla de métricas */
+.metric-grid { display: grid; gap: 0.7rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.metric-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: var(--card);
+  padding: 0.95rem;
+  box-shadow: var(--bevel), var(--elev-1);
+  transition: transform 200ms var(--ease), border-color 200ms var(--ease);
+}
+.metric-card:hover { transform: translateY(-2px); border-color: rgb(230 197 118 / 0.28); }
+.metric-card > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-faint);
+  font-family: var(--font-sign);
+  font-size: 0.74rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.metric-card > span:first-child svg { height: 0.85rem; width: 0.85rem; color: var(--gold); }
+.metric-card strong {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-size: 1.42rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-feature-settings: "tnum";
+}
+.metric-delta { display: inline-flex; align-items: center; gap: 0.22rem; margin-top: 0.35rem; font-size: 0.68rem; font-weight: 650; }
+.metric-delta svg { height: 0.72rem; width: 0.72rem; }
+.metric-delta.is-up { color: #7fd3a8; }
+.metric-delta.is-down { color: #ef9992; }
+.metric-delta.is-flat { color: var(--ink-faint); }
+.metric-card small { display: block; margin-top: 0.2rem; color: var(--ink-faint); font-size: 0.63rem; }
+
+/* Panel genérico de módulo */
+.module-panel {
+  border: 1px solid var(--line);
+  border-radius: 1.4rem;
+  background: var(--card);
+  padding: 1.1rem;
+  box-shadow: var(--bevel), var(--elev-2);
+}
+.module-panel + .module-panel { margin-top: 0.85rem; }
+.module-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.9rem; }
+.module-panel-head p:first-child { color: var(--ink); font-size: 0.9rem; font-weight: 700; }
+.module-panel-head span { display: block; margin-top: 0.15rem; color: var(--ink-muted); font-size: 0.68rem; line-height: 1.45; }
+
+/* Tabla de datos compartida por campañas, clientes, inventario y caja */
+.data-table-wrap { overflow-x: auto; margin-inline: -1.1rem; padding-inline: 1.1rem; }
+.data-table { width: 100%; min-width: 34rem; border-collapse: collapse; }
+.data-table th {
+  padding: 0.5rem 0.65rem;
+  color: var(--ink-faint);
+  text-align: left;
+  font-family: var(--font-sign);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.data-table td {
+  border-top: 1px solid var(--line);
+  padding: 0.7rem 0.65rem;
+  color: var(--ink);
+  font-size: 0.76rem;
+  vertical-align: middle;
+}
+.data-table tbody tr { transition: background 160ms var(--ease); }
+.data-table tbody tr:hover { background: rgb(230 197 118 / 0.045); }
+.data-table .num { font-family: var(--font-num); font-feature-settings: "tnum"; text-align: right; white-space: nowrap; }
+.data-table .strong { font-weight: 650; }
+.data-table td.muted { color: var(--ink-muted); }
+
+/* Barra de proporción dentro de tablas y listas */
+.share-bar { position: relative; height: 0.35rem; min-width: 3.5rem; overflow: hidden; border-radius: 999px; background: rgb(255 255 255 / 0.07); }
+.share-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--gold-deep), var(--gold)); }
+.share-bar.is-ox span { background: linear-gradient(90deg, var(--oxblood), var(--oxblood-soft)); }
+.share-bar.is-ok span { background: linear-gradient(90deg, #3f9c6d, var(--ok)); }
+
+/* Embudo de atribución */
+.funnel { display: grid; gap: 0.5rem; }
+.funnel-step { display: flex; align-items: center; gap: 0.8rem; border: 1px solid var(--line); border-radius: 0.95rem; background: rgb(255 255 255 / 0.02); padding: 0.7rem 0.85rem; }
+.funnel-step-mark { display: grid; height: 2rem; width: 2rem; flex: none; place-items: center; border-radius: 0.65rem; background: rgb(230 197 118 / 0.12); color: var(--gold); }
+.funnel-step-mark svg { height: 0.95rem; width: 0.95rem; }
+.funnel-step-body { min-width: 0; flex: 1; }
+.funnel-step-body p { color: var(--ink); font-size: 0.76rem; font-weight: 650; }
+.funnel-step-body .share-bar { margin-top: 0.4rem; }
+.funnel-step-value { text-align: right; }
+.funnel-step-value strong { display: block; color: var(--ink); font-family: var(--font-num); font-size: 0.95rem; font-feature-settings: "tnum"; }
+.funnel-step-value small { display: block; margin-top: 0.1rem; color: var(--ink-faint); font-size: 0.6rem; }
+
+/* Tarjetas de integración */
+.integration-grid { display: grid; gap: 0.75rem; grid-template-columns: 1fr; }
+.integration-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--card);
+  padding: 1.05rem;
+  box-shadow: var(--bevel), var(--elev-1);
+  transition: border-color 200ms var(--ease), transform 200ms var(--ease);
+}
+.integration-card:hover { transform: translateY(-2px); border-color: rgb(230 197 118 / 0.3); }
+.integration-card.is-connected { border-color: rgb(92 192 141 / 0.32); }
+.integration-card-head { display: flex; align-items: flex-start; gap: 0.75rem; }
+.integration-logo { display: grid; height: 2.75rem; width: 2.75rem; flex: none; place-items: center; border-radius: 0.85rem; background: rgb(255 255 255 / 0.05); box-shadow: var(--bevel); }
+.integration-logo svg { max-height: 1.5rem; max-width: 1.9rem; }
+.integration-card-head p { color: var(--ink); font-size: 0.85rem; font-weight: 700; }
+.integration-card-head small { display: block; margin-top: 0.15rem; color: var(--ink-muted); font-size: 0.68rem; line-height: 1.45; }
+.integration-envs { display: grid; gap: 0.3rem; border-top: 1px solid var(--line); padding-top: 0.7rem; }
+.integration-envs code {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-muted);
+  font-family: var(--font-num);
+  font-size: 0.63rem;
+  word-break: break-all;
+}
+.integration-envs code svg { height: 0.7rem; width: 0.7rem; flex: none; }
+.integration-envs code.is-set { color: #7fd3a8; }
+.integration-envs code.is-set svg { color: var(--ok); }
+.integration-envs code.is-missing svg { color: var(--ink-ghost); }
+
+/* Lista de clientes del CRM */
+.client-row { display: flex; align-items: center; gap: 0.8rem; border: 1px solid var(--line); border-radius: 1rem; background: rgb(255 255 255 / 0.02); padding: 0.8rem; transition: border-color 180ms var(--ease), transform 180ms var(--ease); }
+.client-row:hover { transform: translateY(-1px); border-color: rgb(230 197 118 / 0.3); }
+.client-avatar { display: grid; height: 2.5rem; width: 2.5rem; flex: none; place-items: center; border-radius: 0.85rem; background: linear-gradient(150deg, #e6c576, #b7924d); color: #100d09; font-weight: 700; box-shadow: var(--bevel); }
+
+/* Estado vacío compartido */
+.empty-state {
+  display: grid;
+  place-items: center;
+  gap: 0.5rem;
+  border: 1px dashed rgb(230 197 118 / 0.28);
+  border-radius: 1.1rem;
+  padding: 2rem 1rem;
+  color: var(--ink-muted);
+  text-align: center;
+  font-size: 0.76rem;
+}
+.empty-state svg { height: 1.4rem; width: 1.4rem; color: var(--gold); }
+
+/* Contenedor de gráficas: recharts hereda el color del texto */
+.chart-frame { width: 100%; height: 15rem; margin-top: 0.4rem; }
+.chart-frame .recharts-cartesian-axis-tick text { fill: var(--ink-faint); font-size: 0.62rem; }
+.chart-frame .recharts-cartesian-grid line { stroke: rgb(255 255 255 / 0.06); }
+.chart-tooltip {
+  border: 1px solid var(--line-strong);
+  border-radius: 0.75rem;
+  background: var(--surface-4);
+  padding: 0.55rem 0.7rem;
+  box-shadow: var(--elev-2);
+  font-size: 0.68rem;
+}
+.chart-tooltip p { color: var(--ink); font-weight: 650; }
+.chart-tooltip span { display: block; margin-top: 0.2rem; color: var(--ink-muted); font-family: var(--font-num); }
+
+@media (min-width: 640px) {
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .integration-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .metric-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .integration-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .module-panel { padding: 1.35rem; }
+  .data-table-wrap { margin-inline: -1.35rem; padding-inline: 1.35rem; }
+}
+
+/* Rejilla de dos columnas para módulos con panel lateral */
+.module-split { display: grid; gap: 0.85rem; align-items: start; }
+@media (min-width: 1100px) {
+  .module-split { grid-template-columns: minmax(0, 1.55fr) minmax(19rem, 0.45fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-gold::after { display: none; }
+  .metric-card, .integration-card, .client-row, .module-tabs button { transition: none; }
+}
+
+/* --- Navegación con muchos módulos --------------------------------------
+   El panel de administración pasa de 4 a 9 secciones. El sidebar necesita
+   scroll propio y la barra móvil un carril horizontal en vez de 4 columnas
+   fijas, que sería lo que rompería la maquetación. */
+.app-nav { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 0.15rem; }
+.app-nav::-webkit-scrollbar { width: 3px; }
+.app-nav::-webkit-scrollbar-thumb { border-radius: 999px; background: rgb(230 197 118 / 0.25); }
+
+.app-mobile-nav.is-dense {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(4.4rem, 1fr);
+  grid-template-columns: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.app-mobile-nav.is-dense::-webkit-scrollbar { display: none; }
+.app-mobile-nav.is-dense .app-mobile-item { scroll-snap-align: center; }
+/* La regla anterior es más específica que la de escritorio, así que hay que
+   volver a ocultarla explícitamente a partir de la anchura de tableta. */
+@media (min-width: 768px) {
+  .app-mobile-nav.is-dense { display: none; }
+}
+
+/* El hero de panel no lleva el filete de la cabecera de sección */
+.app-page > header.panel-hero::after { content: none; }
+
+/* --- Presencia de las escenas 3D ---------------------------------------
+   El 3D anterior era una tenue decoración de alambre y se atenuaba al 42–70 %
+   para disimularlo. Las piezas nuevas son objetos modelados: se muestran casi
+   a plena opacidad, y sólo el respaldo CSS conserva la atenuación. */
+.three-pulse { opacity: 0.96; filter: drop-shadow(0 26px 44px rgb(0 0 0 / 0.55)); }
+.three-pulse.three-pulse-fallback { opacity: 0.62; filter: none; }
+/* En el hero la consola ocupa el centro del escenario. La tijera se descentra
+   arriba y a la derecha para que las hojas asomen por la esquina superior de
+   la consola en vez de quedar escondidas detrás de ella. */
+.landing-product-stage .three-pulse { inset: -5rem -4rem; opacity: 0.94; }
+.landing-product-stage .three-pulse.three-pulse-fallback { inset: -4rem -3rem; opacity: 0.38; }
+
+/* En escritorio la consola se ancla al pie de su columna y la tijera ocupa la
+   franja superior que queda libre. Es lo que permite ver la herramienta
+   entera —pivote, hojas y ojos— en vez de un recorte ambiguo detrás de la
+   tarjeta. */
+@media (min-width: 900px) {
+  .landing-product-stage { align-self: stretch; align-items: flex-end; }
+  .landing-product-stage .three-pulse {
+    top: -3.5rem;
+    bottom: auto;
+    left: -4rem;
+    right: -5rem;
+    height: 23rem;
+    opacity: 0.96;
+  }
+  .landing-product-stage .three-pulse.three-pulse-fallback { top: 0; height: 16rem; }
+}
+.barber-pole-scene { inset: -2.25rem -1.5rem; filter: drop-shadow(0 18px 30px rgb(0 0 0 / 0.5)); }
+
+@media (max-width: 640px) {
+  .three-pulse { inset: -2.5rem -4rem; opacity: 0.82; }
+  .landing-product-stage .three-pulse { inset: -2rem -3.5rem; opacity: 0.72; }
+}
+
+/* --- Acceso: avisos, modos y botón de Google ---------------------------- */
+.login-google { gap: 0.65rem; margin-top: 1.4rem; font-size: 0.82rem; min-height: 3rem; }
+.login-google:disabled { opacity: 0.6; cursor: progress; }
+.login-google svg { flex: none; }
+.login-submit { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; }
+.login-submit:disabled { opacity: 0.7; cursor: progress; }
+
+.login-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  border-radius: 0.85rem;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.73rem;
+  line-height: 1.45;
+}
+.login-alert svg { height: 0.95rem; width: 0.95rem; flex: none; margin-top: 0.06rem; }
+.login-alert.is-error { background: rgb(224 108 100 / 0.12); color: #ef9992; }
+.login-alert.is-ok { background: rgb(92 192 141 / 0.12); color: #7fd3a8; }
+
+.login-modes { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1rem; margin-top: 1.2rem; }
+.login-modes button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  transition: color 180ms var(--ease);
+}
+.login-modes button:hover { color: var(--gold); }
+.login-modes svg { height: 0.85rem; width: 0.85rem; }
+.login-forgot { background: none; border: 0; cursor: pointer; }
+
+/* --- Salvaguarda de superficies claras heredadas -------------------------
+   Quedan utilidades de la etapa en modo claro (`bg-brand-50`, `bg-white`,
+   `bg-accent-100/50`) que sobre el tema onyx pintan una caja clara con texto
+   dorado encima: ilegible. En lugar de auditar veinte archivos, se reasignan
+   aquí a superficies traslúcidas de latón. El resultado es idéntico en
+   intención —una nota destacada— y siempre legible. */
+.app-page .bg-brand-50,
+.booking-flow .bg-brand-50,
+.app-page .bg-brand-100,
+.booking-flow .bg-brand-100 {
+  background: rgb(230 197 118 / 0.12);
+}
+.app-page .text-brand-700,
+.booking-flow .text-brand-700,
+.app-page .text-brand-600,
+.booking-flow .text-brand-600 {
+  color: var(--gold);
+}
+.app-page .bg-accent-100\/50,
+.booking-flow .bg-accent-100\/50 {
+  background: rgb(230 197 118 / 0.1);
+}
+.app-page .text-accent-600,
+.booking-flow .text-accent-600 {
+  color: var(--gold-soft);
+}
+/* Los botones sobre la tarjeta dorada de lealtad sí llevan fondo claro: ahí el
+   contraste correcto es texto oscuro. */
+.app-page .bg-white.text-brand-700 {
+  background: #f8eed7;
+  color: #4a3510;
+}
+
+/* El detalle del día no puede crecer sin límite: con una agenda llena
+   estiraba la página entera. */
+@media (min-width: 760px) {
+  .calendar-detail {
+    max-height: 32rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* El poste debe caber dentro del hero: con un desbordamiento mayor que el
+   relleno de la cabecera, `overflow:hidden` le cortaba el remate superior. */
+.barber-pole-scene { inset: -0.75rem -1.5rem; }
+.panel-hero-stage { min-height: 9.5rem; }
+@media (min-width: 860px) {
+  .panel-hero-stage { min-height: 13.5rem; }
 }

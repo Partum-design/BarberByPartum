@@ -56,13 +56,13 @@ export default function PagosPage() {
           </div>
 
           <div className="payment-provider-panel">
-            <div><p>Procesar pagos con</p><span>Elige la pasarela que deseas usar en esta demo.</span></div>
+            <div><p>Procesar pagos con</p><span>Elige la pasarela con la que se cobran tus citas.</span></div>
             <div className="payment-provider-options" role="radiogroup" aria-label="Procesador de pagos">
               <button type="button" role="radio" aria-checked={provider === "stripe"} onClick={() => setProvider("stripe")} className={provider === "stripe" ? "is-active" : ""}>
-                <StripeMark /><span>{provider === "stripe" && <Check />} Stripe</span>
+                <StripeMark /><span>{provider === "stripe" && <Check />} Tarjetas</span>
               </button>
               <button type="button" role="radio" aria-checked={provider === "mercado-pago"} onClick={() => setProvider("mercado-pago")} className={provider === "mercado-pago" ? "is-active" : ""}>
-                <MercadoPagoMark /><span>{provider === "mercado-pago" && <Check />} Mercado Pago</span>
+                <MercadoPagoMark /><span>{provider === "mercado-pago" && <Check />} Saldo y SPEI</span>
               </button>
             </div>
             <p className="payment-provider-note"><ShieldCheck /> Configuración visual de demostración; ningún cargo se procesa desde esta pantalla.</p>
